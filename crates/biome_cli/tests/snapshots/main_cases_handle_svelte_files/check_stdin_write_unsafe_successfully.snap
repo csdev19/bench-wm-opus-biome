@@ -1,0 +1,32 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome check --write --unsafe --stdin-file-path file.svelte
+```
+
+# Input messages
+
+```block
+<script context="module" lang="ts">
+import { Form as   Form }     from './components/Form.svelte' ;
+import     Button     from "./components/Button.svelte";
+debugger;
+statement ( ) ;
+var foo: string = "";
+</script>
+<div></div>
+```
+
+# Emitted Messages
+
+```block
+<script context="module" lang="ts">
+statement();
+var _foo: string = "";
+</script>
+<div></div>
+```

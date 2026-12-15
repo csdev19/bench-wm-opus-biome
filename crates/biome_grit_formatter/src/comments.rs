@@ -1,0 +1,73 @@
+use crate::GritFormatContext;
+use biome_formatter::comments::CommentKind;
+use biome_formatter::{
+    FormatResult, FormatRule,
+    comments::{CommentStyle, Comments, SourceComment, is_doc_comment},
+    prelude::{Formatter, align, format_once, hard_line_break, text},
+    rowan::prelude::*,
+    write,
+};
+use biome_grit_syntax::GritLanguage;
+use biome_rowan::TextLen;
+
+pub type GritComments = Comments<GritLanguage>;
+
+#[derive(Eq, PartialEq, Copy, Clone, Debug, Default)]
+pub struct GritCommentStyle;
+
+impl CommentStyle for GritCommentStyle {
+    type Language = GritLanguage;
+
+    fn get_comment_kind(
+        _comment: &biome_rowan::SyntaxTriviaPieceComments<Self::Language>,
+    ) -> CommentKind {
+        CommentKind::Line
+    }
+}
+
+#[derive(Default)]
+pub struct FormatGritLeadingComment;
+
+impl FormatRule<SourceComment<GritLanguage>> for FormatGritLeadingComment {
+    type Context = GritFormatContext;
+    // Copied and pasted this from the css formatter, not sure how much this needs to change.
+    fn fmt(
+        &self,
+        comment: &SourceComment<GritLanguage>,
+        f: &mut Formatter<Self::Context>,
+    ) -> FormatResult<()> {
+        if is_doc_comment(comment.piece()) {
+            let mut source_offset = comment.piece().text_range().start();
+
+            let mut lines = comment.piece().text().lines();
+
+            // SAFETY: Safe, `is_doc_comment` only returns `true` for multiline comments
+            let first_line = lines.next().unwrap();
+            write!(f, [text(first_line.trim_end(), Some(source_offset))])?;
+
+            source_offset += first_line.text_len();
+
+            // Indent the remaining lines by one space so that all `*` are aligned.
+            write!(
+                f,
+                [align(
+                    " ",
+                    &format_once(|f| {
+                        for line in lines {
+                            write!(
+                                f,
+                                [hard_line_break(), text(line.trim(), Some(source_offset))]
+                            )?;
+
+                            source_offset += line.text_len();
+                        }
+
+                        Ok(())
+                    })
+                )]
+            )
+        } else {
+            write!(f, [comment.piece().as_piece()])
+        }
+    }
+}

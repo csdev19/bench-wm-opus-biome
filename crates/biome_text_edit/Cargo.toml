@@ -1,0 +1,25 @@
+[package]
+name                 = "biome_text_edit"
+version.workspace    = true
+authors.workspace    = true
+edition.workspace    = true
+description          = "Utilities to edit text (This is taken from rust-analyzer)"
+homepage.workspace   = true
+repository.workspace = true
+license.workspace    = true
+keywords.workspace   = true
+categories.workspace = true
+publish              = true
+
+[features]
+schema = ["dep:schemars", "biome_text_size/schema", "serde"]
+serde  = ["dep:serde", "biome_text_size/serde"]
+
+[dependencies]
+biome_text_size = { workspace = true }
+schemars        = { workspace = true, optional = true }
+serde           = { workspace = true, features = ["derive"], optional = true }
+similar         = { workspace = true, features = ["unicode"] }
+
+[lints]
+workspace = true

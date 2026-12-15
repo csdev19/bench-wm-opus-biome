@@ -1,0 +1,42 @@
+/* should generate diagnostics */
+a { grid-template-areas: "" }
+a { grid-template-areas: "a a"
+                         "b b b"; }
+a { grid-template-areas: "b b b"
+                         ""; }
+a { grid-template-areas: "a a a"
+                         "a b a"; }
+a { grid-template-areas: "a a a"
+                         "b b b"
+                         "c c c"
+                         "g g g"
+                         "z y a"; }
+a { grid-template-areas: "a a a"
+                         "a . a"; }
+a { grid-template-areas: "o o o ,"
+                         "p , p p"
+                         "q q , q"; }
+a { grid-template-areas: "s s t t"
+                         "s s t t"
+                         "u v v"
+                         "u u v v"; }
+a { grid-template-areas: "a a a"
+                         "b z a"; }
+a { grid-template-areas: "a a a"
+                         "g f f"
+                         "b z a"; }
+a { grid-template-areas: "a" "b c"; }
+a { grid-template-areas: "abc" "d e"; }
+a { grid-template-areas: "a b"
+                         "c  d e"; }
+a { grid-template-areas: "s s s"
+                         "a a a"
+                         "v v v"
+                         "a a a"; }
+a { grid-template-areas: "a b"
+                         "b a"; }
+a { grid-template-areas: "a a a"
+                         ". a a"; }
+a { grid-template-areas: "a.b c" "d e"; }
+a { grid-template: "abc" 1fr "d e" 1fr / auto; }
+a { grid: "a b" auto "b a" auto / 1fr 1fr; }

@@ -1,0 +1,32 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome format . --write
+```
+
+## `biome.json`
+
+```json
+{
+  "files": {
+    "ignoreUnknown": true,
+    "includes": ["**", "!.eslintrc"]
+  }
+}
+```
+
+## `.eslintrc`
+
+```eslintrc
+  statement(  )  
+```
+
+# Emitted Messages
+
+```block
+Formatted 1 file in <TIME>. Fixed 1 file.
+```

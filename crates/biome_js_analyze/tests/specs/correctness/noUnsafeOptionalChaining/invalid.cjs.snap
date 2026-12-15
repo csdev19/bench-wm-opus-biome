@@ -1,0 +1,32 @@
+---
+source: crates/biome_js_analyze/tests/spec_tests.rs
+expression: invalid.cjs
+---
+# Input
+```cjs
+with (obj?.foo) {};
+
+```
+
+# Diagnostics
+```
+invalid.cjs:1:10 lint/correctness/noUnsafeOptionalChaining ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × Unsafe usage of optional chaining.
+  
+  > 1 │ with (obj?.foo) {};
+      │          ^^
+    2 │ 
+  
+  i If it short-circuits with 'undefined' the evaluation will throw TypeError here:
+  
+  > 1 │ with (obj?.foo) {};
+      │ ^^^^^^^^^^^^^^^^^^
+    2 │ 
+  
+  i Optional chaining produces undefined when the value before ?. is null or undefined, and this operation does not accept undefined.
+  
+  i Provide a fallback value, for example (a?.b ?? {}), or check that the value is defined before using it.
+  
+
+```

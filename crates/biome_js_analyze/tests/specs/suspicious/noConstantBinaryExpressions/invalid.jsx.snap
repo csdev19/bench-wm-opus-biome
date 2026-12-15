@@ -1,0 +1,175 @@
+---
+source: crates/biome_js_analyze/tests/spec_tests.rs
+expression: invalid.jsx
+---
+# Input
+```jsx
+true && <p />;
+true && <></>;
+true || <p />;
+true || <></>;
+true ?? <></>;
+true ?? <></>;
+
+```
+
+# Diagnostics
+```
+invalid.jsx:1:1 lint/suspicious/noConstantBinaryExpressions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i This logical expression can be simplified.
+  
+  > 1 │ true && <p />;
+      │ ^^^^^^^^^^^^^
+    2 │ true && <></>;
+    3 │ true || <p />;
+  
+  i This operand always evaluates to the same truthiness.
+  
+  > 1 │ true && <p />;
+      │ ^^^^
+    2 │ true && <></>;
+    3 │ true || <p />;
+  
+  i Because the left operand always has the same truthiness, the expression can be simplified, and its form is misleading.
+  
+  i Replace the expression with the value it always produces, or fix the operand that is constant.
+  
+
+```
+
+```
+invalid.jsx:2:1 lint/suspicious/noConstantBinaryExpressions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i This logical expression can be simplified.
+  
+    1 │ true && <p />;
+  > 2 │ true && <></>;
+      │ ^^^^^^^^^^^^^
+    3 │ true || <p />;
+    4 │ true || <></>;
+  
+  i This operand always evaluates to the same truthiness.
+  
+    1 │ true && <p />;
+  > 2 │ true && <></>;
+      │ ^^^^
+    3 │ true || <p />;
+    4 │ true || <></>;
+  
+  i Because the left operand always has the same truthiness, the expression can be simplified, and its form is misleading.
+  
+  i Replace the expression with the value it always produces, or fix the operand that is constant.
+  
+
+```
+
+```
+invalid.jsx:3:1 lint/suspicious/noConstantBinaryExpressions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i This logical expression can be simplified.
+  
+    1 │ true && <p />;
+    2 │ true && <></>;
+  > 3 │ true || <p />;
+      │ ^^^^^^^^^^^^^
+    4 │ true || <></>;
+    5 │ true ?? <></>;
+  
+  i This operand always evaluates to the same truthiness.
+  
+    1 │ true && <p />;
+    2 │ true && <></>;
+  > 3 │ true || <p />;
+      │ ^^^^
+    4 │ true || <></>;
+    5 │ true ?? <></>;
+  
+  i Because the left operand always has the same truthiness, the expression can be simplified, and its form is misleading.
+  
+  i Replace the expression with the value it always produces, or fix the operand that is constant.
+  
+
+```
+
+```
+invalid.jsx:4:1 lint/suspicious/noConstantBinaryExpressions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i This logical expression can be simplified.
+  
+    2 │ true && <></>;
+    3 │ true || <p />;
+  > 4 │ true || <></>;
+      │ ^^^^^^^^^^^^^
+    5 │ true ?? <></>;
+    6 │ true ?? <></>;
+  
+  i This operand always evaluates to the same truthiness.
+  
+    2 │ true && <></>;
+    3 │ true || <p />;
+  > 4 │ true || <></>;
+      │ ^^^^
+    5 │ true ?? <></>;
+    6 │ true ?? <></>;
+  
+  i Because the left operand always has the same truthiness, the expression can be simplified, and its form is misleading.
+  
+  i Replace the expression with the value it always produces, or fix the operand that is constant.
+  
+
+```
+
+```
+invalid.jsx:5:1 lint/suspicious/noConstantBinaryExpressions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i This logical expression can be simplified.
+  
+    3 │ true || <p />;
+    4 │ true || <></>;
+  > 5 │ true ?? <></>;
+      │ ^^^^^^^^^^^^^
+    6 │ true ?? <></>;
+    7 │ 
+  
+  i This operand always evaluates to the same nullishness.
+  
+    3 │ true || <p />;
+    4 │ true || <></>;
+  > 5 │ true ?? <></>;
+      │ ^^^^
+    6 │ true ?? <></>;
+    7 │ 
+  
+  i Because the left operand always has the same nullishness, the expression can be simplified, and its form is misleading.
+  
+  i Replace the expression with the value it always produces, or fix the operand that is constant.
+  
+
+```
+
+```
+invalid.jsx:6:1 lint/suspicious/noConstantBinaryExpressions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i This logical expression can be simplified.
+  
+    4 │ true || <></>;
+    5 │ true ?? <></>;
+  > 6 │ true ?? <></>;
+      │ ^^^^^^^^^^^^^
+    7 │ 
+  
+  i This operand always evaluates to the same nullishness.
+  
+    4 │ true || <></>;
+    5 │ true ?? <></>;
+  > 6 │ true ?? <></>;
+      │ ^^^^
+    7 │ 
+  
+  i Because the left operand always has the same nullishness, the expression can be simplified, and its form is misleading.
+  
+  i Replace the expression with the value it always produces, or fix the operand that is constant.
+  
+
+```

@@ -1,0 +1,42 @@
+---
+source: crates/biome_js_analyze/tests/spec_tests.rs
+expression: invalid.ts
+---
+# Input
+```ts
+type A<> = {};
+interface B<> {};
+```
+
+# Diagnostics
+```
+invalid.ts:1:7 lint/complexity/noEmptyTypeParameters ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected empty type parameter list.
+  
+  > 1 │ type A<> = {};
+      │       ^^
+    2 │ interface B<> {};
+  
+  i An empty type parameter list declares nothing, so it has no effect and can hide a missing type parameter.
+  
+  i Remove the empty type parameter list or add a type parameter.
+  
+
+```
+
+```
+invalid.ts:2:12 lint/complexity/noEmptyTypeParameters ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unexpected empty type parameter list.
+  
+    1 │ type A<> = {};
+  > 2 │ interface B<> {};
+      │            ^^
+  
+  i An empty type parameter list declares nothing, so it has no effect and can hide a missing type parameter.
+  
+  i Remove the empty type parameter list or add a type parameter.
+  
+
+```

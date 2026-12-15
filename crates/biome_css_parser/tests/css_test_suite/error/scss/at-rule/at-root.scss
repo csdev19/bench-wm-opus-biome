@@ -1,0 +1,11 @@
+@at-root (without:) {
+  .root-only {
+    color: blue;
+  }
+}
+
+@at-root .root-only;
+
+@at-root , {
+  color: green;
+}

@@ -1,0 +1,38 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome lint --stdin-file-path file.svelte
+```
+
+# Input messages
+
+```block
+<script context="module" lang="ts">
+var foo: string = "";
+</script>
+<div></div>
+```
+
+# Termination Message
+
+```block
+stdin ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The contents aren't fixed. Use the `--write` flag to fix them.
+  
+
+
+```
+
+# Emitted Messages
+
+```block
+<script context="module" lang="ts">
+var foo: string = "";
+</script>
+<div></div>
+```
