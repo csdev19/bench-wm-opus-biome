@@ -1,0 +1,57 @@
+---
+source: crates/biome_module_graph/tests/snap/mod.rs
+expression: content
+---
+
+# `/src/index.ts`
+
+## Source
+
+```ts
+import type { PromisedResult } from "./promisedResult.ts";
+
+function returnPromiseResult(): PromisedResult {
+	return new Promise((resolve) => resolve({ result: true }));
+}
+
+export { returnPromiseResult };
+```
+
+## Module Info
+
+```
+Exports {
+  "returnPromiseResult" => {
+    ExportOwnExport => JsOwnExport::Binding(77..96)
+  }
+}
+Imports {
+  "PromisedResult" => {
+    Specifier: "./promisedResult.ts"
+    Resolved path: "/src/promisedResult.ts"
+    Import Symbol: PromisedResult
+  }
+}
+```
+
+
+# `/src/promisedResult.ts`
+
+## Source
+
+```ts
+export type PromisedResult = Promise<{ result: true | false }>;
+```
+
+## Module Info
+
+```
+Exports {
+  "PromisedResult" => {
+    ExportOwnExport => JsOwnExport::Binding(12..26)
+  }
+}
+Imports {
+  No imports
+}
+```

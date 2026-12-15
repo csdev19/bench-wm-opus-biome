@@ -1,0 +1,46 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome check --stdin-file-path file.astro
+```
+
+# Input messages
+
+```block
+---
+import {a as a} from 'mod';
+import {    something } from "file.astro";
+debugger;
+something ( ) ;
+var foo: string = "";
+---
+<div></div>
+```
+
+# Termination Message
+
+```block
+stdin ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The contents aren't fixed. Use the `--write` flag to fix them.
+  
+
+
+```
+
+# Emitted Messages
+
+```block
+---
+import {a as a} from 'mod';
+import {    something } from "file.astro";
+debugger;
+something ( ) ;
+var foo: string = "";
+---
+<div></div>
+```

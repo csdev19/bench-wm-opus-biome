@@ -1,0 +1,31 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome lint --write --stdin-file-path mock.ts
+```
+
+# Input messages
+
+```block
+
+server.get('/', async () => {
+	return { hello: 'world' };
+});
+
+const = ""; 
+```
+
+# Emitted Messages
+
+```block
+
+server.get('/', async () => {
+	return { hello: 'world' };
+});
+
+const = ""; 
+```

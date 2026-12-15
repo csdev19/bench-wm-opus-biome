@@ -1,0 +1,25 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome format --write --html-formatter-indent-script-and-style=true
+```
+
+## `file.vue`
+
+```vue
+<script>
+	import { something } from "file.vue";
+	statement();
+</script>
+<template></template>
+```
+
+# Emitted Messages
+
+```block
+Formatted 1 file in <TIME>. Fixed 1 file.
+```

@@ -1,0 +1,23 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome check --assist-enabled=true --write --unsafe --stdin-file-path mock.js
+```
+
+# Input messages
+
+```block
+console.log("");
+
+```
+
+# Emitted Messages
+
+```block
+console.log("");
+
+```

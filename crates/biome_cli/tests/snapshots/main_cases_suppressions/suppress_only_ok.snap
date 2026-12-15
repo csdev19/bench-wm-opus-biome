@@ -1,0 +1,22 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome lint --suppress --only=lint/suspicious/noCompareNegZero fix.js
+```
+
+## `fix.js`
+
+```js
+// biome-ignore lint/suspicious/noCompareNegZero: ignored using `--suppress`
+(1 >= -0)
+```
+
+# Emitted Messages
+
+```block
+Checked 1 file in <TIME>. Fixed 1 file.
+```

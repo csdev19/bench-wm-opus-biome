@@ -1,0 +1,22 @@
+---
+source: crates/biome_js_analyze/tests/spec_tests.rs
+expression: invalid_snake_case.js
+---
+# Input
+```js
+
+```
+
+# Diagnostics
+```
+invalid_snake_case.js lint/style/useFilenamingConvention ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i The filename should be in camelCase.
+  
+  i A consistent filename style makes files easier to find. It also avoids problems on file systems that ignore letter case.
+  
+  i The filename could be renamed to one of the following names:
+    invalidSnakeCase.js
+  
+
+```

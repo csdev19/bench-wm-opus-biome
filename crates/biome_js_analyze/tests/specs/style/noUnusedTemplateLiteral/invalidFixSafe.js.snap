@@ -1,0 +1,27 @@
+---
+source: crates/biome_js_analyze/tests/spec_tests.rs
+expression: invalidFixSafe.js
+---
+# Input
+```js
+var foo = `bar`;
+```
+
+# Diagnostics
+```
+invalidFixSafe.js:1:11 lint/style/noUnusedTemplateLiteral  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! Unnecessary template literal.
+  
+  > 1 │ var foo = `bar`;
+      │           ^^^^^
+  
+  i A template literal is only needed for interpolation or special-character handling. Without them, a regular string is simpler.
+  
+  i Safe fix: Replace with string literal
+  
+  - var·foo·=·`bar`;
+  + var·foo·=·"bar";
+  
+
+```

@@ -1,0 +1,35 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome check --stdin-file-path=file.js --write --unsafe
+```
+
+## `biome.jsonc`
+
+```json
+{
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always"
+    }
+  }
+}
+```
+
+# Input messages
+
+```block
+let a = "a"
+```
+
+# Emitted Messages
+
+```block
+const _a = 'a';
+
+```

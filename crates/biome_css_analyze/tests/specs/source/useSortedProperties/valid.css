@@ -1,0 +1,377 @@
+/* should not generate diagnostics */
+.in-order {
+  display: block;
+  font-size: 10px;
+}
+
+.progressive-fixes-3 {
+  display: block;
+  margin: 1px;
+  color: red;
+  transition:cubic-bezier(1, 0, 0, 1);
+}
+
+.case-insensitive {
+  display: block;
+  COLOR: red;
+}
+
+.vendor-prefixes {
+  -moz-margin: 1px;
+  -webkit-margin: 1px;
+  margin: 1px;
+}
+
+.case-insensitive-vendor-prefixes {
+  -MOZ-margin: 1px;
+  -Moz-margin: 1px;
+  -moz-margin: 1px;
+  -moz-MARGIN: 1px;
+  -moz-Margin: 1px;
+  margin: 1px;
+}
+
+.should-ignore-shorthand-after-longhand {
+  padding: 20px;
+  padding-right: 10px;
+  border: 1px solid black;
+  border-color: red;
+}
+
+.stable-sort {
+  color: red;
+  color: blue;
+  color: green;
+  color: white;
+  color: black;
+}
+
+.nested-rules {
+  display: block;
+  .nested {}
+}
+
+.at-rules {
+  display: block;
+  @media (min-width: 100px) {}
+}
+
+.mixed-rules {
+  display: block;
+  .nested {}
+  @media (min-width: 100px) {}
+}
+
+.nested-with-content {
+  .nested {
+    display: block;
+    color: red;
+  }
+}
+
+.example-from-doc-comment {
+  --custom:·100;
+  display:·block;
+  margin:·8px;
+  color: black;
+  pointer-events:·none;
+  border:·1px·solid·black;
+  transition:·opacity·1s·ease;
+}
+
+.contain-intrinsic {
+  contain-intrinsic-inline-size: auto;
+  contain-intrinsic-block-size: auto;
+  contain-intrinsic-size: auto;
+  contain-intrinsic-width: 100px;
+  contain-intrinsic-height: 50px;
+}
+
+.containment {
+  contain: layout;
+  container: gallery / inline-size;
+  container-name: gallery;
+  container-type: inline-size;
+  content-visibility: auto;
+}
+
+.font-synthesis {
+  font-synthesis: weight style;
+  font-synthesis-weight: none;
+  font-synthesis-style: normal;
+  font-synthesis-small-caps: none;
+}
+
+.colors {
+  base-palette: #ffffff;
+  override-colors: none;
+  font-palette: #555555;
+  color: #000000;
+}
+
+.text {
+  hyphens: auto;
+  hyphenate-character: "\00AD";
+  line-break: auto;
+  word-break: break-word;
+  text-wrap: pretty;
+  text-wrap-mode: balance;
+  text-wrap-style: normal;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  white-space: normal;
+  white-space-collapse: preserve;
+}
+
+.text-decoration {
+  text-decoration: underline;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+  text-decoration-skip-ink: auto;
+}
+
+.ruby {
+  ruby-position: over;
+  ruby-align: center;
+}
+
+.color-adjustment {
+  color-scheme: light dark;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+
+.masking {
+  clip: rect(0 0 0 0);
+  clip-path: inset(0);
+  clip-rule: nonzero;
+  mask: none;
+  mask-type: luminance;
+}
+
+.shapes {
+  shape-outside: circle(50% at 50% 50%);
+  shape-image-threshold: 0.5;
+  shape-margin: 10px;
+}
+
+.writing-modes {
+  direction: ltr;
+  unicode-bidi: embed;
+  writing-mode: horizontal-tb;
+  text-orientation: mixed;
+  text-combine-upright: none;
+}
+
+.svg {
+  marker: none;
+  marker-start: none;
+  marker-mid: none;
+  marker-end: none;
+  stop-color: #000000;
+  stop-opacity: 1;
+  paint-order: normal;
+  shape-rendering: auto;
+  text-rendering: auto;
+}
+
+.transforms {
+  transform: none;
+  transform-origin: center center;
+  transform-box: border-box;
+  transform-style: flat;
+  rotate: 0deg;
+  scale: 1;
+  translate: 0 0;
+  perspective: none;
+  perspective-origin: 50% 50%;
+  backface-visibility: visible;
+}
+
+.view-transitions {
+  view-transition-name: none;
+  view-transition-class: none;
+}
+
+.animations {
+  animation-fill-mode: both;
+  animation-play-state: running;
+  animation-composition: replace;
+}
+
+.motion-path {
+  offset: 0px;
+  offset-position: 0px 0px;
+  offset-path: none;
+  offset-distance: 0%;
+  offset-rotate: 0deg;
+  offset-anchor: 50% 50%;
+}
+
+/**
+ * https://github.com/biomejs/biome/issues/6105
+ */
+.foo {
+  position-anchor: --position-anchor;
+}
+
+.bar {
+  position: relative;
+  box-sizing: border-box;
+  position-anchor: --position-anchor;
+}
+
+.baz {
+  position: relative;
+  box-sizing: border-box;
+  position-anchor: --position-anchor;
+}
+
+.qux {
+  position: relative;
+  box-sizing: border-box;
+  position-anchor: --position-anchor;
+}
+
+.scroll-behavior {
+  display: block;
+  overflow: auto;
+  scroll-behavior: smooth;
+  color: red;
+}
+
+.multi-column {
+  display: block;
+  columns: auto;
+  column-width: 10em;
+  column-count: 2;
+  column-span: all;
+  column-fill: balance;
+}
+
+.column-rule {
+  column-gap: 1em;
+  column-rule: 1px solid red;
+  column-rule-width: 1px;
+  column-rule-style: solid;
+  column-rule-color: red;
+  align-items: center;
+}
+
+.anchor-positioning {
+  display: block;
+  anchor-name: --anchor;
+  anchor-scope: all;
+  position-area: top;
+  position-anchor: --anchor;
+  position-try: normal;
+  position-try-order: normal;
+  position-try-fallbacks: flip-block;
+  position-visibility: always;
+  color: red;
+}
+
+.text-box {
+  line-height: 1;
+  text-box: normal;
+  text-box-trim: none;
+  text-box-edge: auto;
+  color: red;
+  text-autospace: normal;
+}
+
+.field-sizing {
+  display: block;
+  field-sizing: content;
+  resize: both;
+}
+
+.logical-borders {
+  border-block: 1px solid red;
+  border-block-color: red;
+  border-block-style: solid;
+  border-block-width: 1px;
+  border-inline: 1px solid red;
+  border-inline-color: red;
+  border-inline-style: solid;
+  border-inline-width: 1px;
+}
+
+.corner-shape {
+  border-radius: 1em;
+  corner-shape: round;
+  corner-top-left-shape: bevel;
+  corner-bottom-left-shape: bevel;
+}
+
+.svg-geometry {
+  x: 1px;
+  y: 1px;
+  rx: 1px;
+  ry: 1px;
+  cx: 1px;
+  cy: 1px;
+  r: 1px;
+  d: none;
+  fill: red;
+  vector-effect: non-scaling-stroke;
+}
+
+.math {
+  math-style: normal;
+  math-shift: normal;
+  math-depth: 0;
+  transform: none;
+}
+
+.transition-behavior {
+  color: red;
+  transition: opacity 1s;
+  transition-behavior: allow-discrete;
+}
+
+.paged-media {
+  will-change: auto;
+  page: wide;
+  break-before: page;
+}
+
+.unsupported-property {
+  color: red;
+  column-height: 10em;
+  display: block;
+}
+
+.unknown-property {
+  color: red;
+  unknown-property: none;
+  display: block;
+}
+
+.overlapping-logical-borders-in-order {
+  border-block-color: blue;
+  border-block-start: 1px solid red;
+}
+
+.overlapping-corner-sides-in-order {
+  corner-top-shape: round;
+  corner-left-shape: bevel;
+}
+
+.logical-before-physical-corner {
+  corner-start-start-shape: round;
+  corner-top-left-shape: bevel;
+}
+
+.logical-before-physical-border {
+  border-block-color: blue;
+  border-top: 1px solid red;
+}
+
+.repeated-all {
+  all: initial;
+  all: unset;
+}

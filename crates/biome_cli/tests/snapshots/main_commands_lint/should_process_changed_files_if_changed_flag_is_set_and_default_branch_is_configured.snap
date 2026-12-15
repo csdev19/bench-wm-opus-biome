@@ -1,0 +1,37 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome lint --changed file.js file2.js
+```
+
+## `biome.json`
+
+```json
+{
+  "vcs": {
+    "defaultBranch": "main"
+  }
+}
+```
+
+## `file.js`
+
+```js
+console.log('file');
+```
+
+## `file2.js`
+
+```js
+console.log('file2');
+```
+
+# Emitted Messages
+
+```block
+Checked 1 file in <TIME>. No fixes applied.
+```

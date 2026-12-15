@@ -1,0 +1,19 @@
+[package]
+name                 = "biome_unicode_table"
+version.workspace    = true
+authors.workspace    = true
+edition.workspace    = true
+description          = "Character tables and classification helpers shared by the Biome lexers"
+homepage.workspace   = true
+repository.workspace = true
+license.workspace    = true
+keywords.workspace   = true
+categories.workspace = true
+publish              = true
+
+[dependencies]
+
+[dev-dependencies]
+
+[lints]
+workspace = true

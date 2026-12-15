@@ -1,0 +1,46 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome lint --write --unsafe test.js special/test2.js
+```
+
+## `biome.json`
+
+```json
+{
+  "overrides": [
+    {
+      "includes": ["special/**"],
+      "linter": {
+        "rules": {
+          "suspicious": { "noDebugger": "off" }
+        }
+      }
+    }
+  ]
+}
+```
+
+## `special/test2.js`
+
+```js
+debugger;
+
+```
+
+## `test.js`
+
+```js
+
+
+```
+
+# Emitted Messages
+
+```block
+Checked 2 files in <TIME>. Fixed 1 file.
+```

@@ -1,0 +1,181 @@
+---
+source: crates/biome_js_analyze/tests/spec_tests.rs
+expression: ignoreConditionalTestsDisabled.ts
+---
+# Input
+```ts
+/* should generate diagnostics */
+
+declare const a: string;
+declare const b: number;
+declare const c: boolean;
+
+// `if` test
+if (null || a) {
+  console.log(a);
+}
+
+// `while` test
+while (null || b) {
+  break;
+}
+
+// `for` test
+for (; null || c; ) {
+  break;
+}
+
+// `do-while` test
+do {
+  break;
+} while (null || 'fallback');
+
+// Ternary test
+const result = (null || 42) ? 'yes' : 'no';
+
+```
+
+# Diagnostics
+```
+ignoreConditionalTestsDisabled.ts:8:10 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━━━━━━━━━━━━━━
+
+  i Use ?? instead of ||.
+  
+     7 │ // `if` test
+   > 8 │ if (null || a) {
+       │          ^^
+     9 │   console.log(a);
+    10 │ }
+  
+  i The || operator checks for all falsy values (including 0, '', and false), while ?? only checks for null and undefined.
+  
+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
+  
+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
+  
+  i Safe fix: Replace || with ??.
+  
+     6  6 │   
+     7  7 │   // `if` test
+     8    │ - if·(null·||·a)·{
+        8 │ + if·(null·??·a)·{
+     9  9 │     console.log(a);
+    10 10 │   }
+  
+
+```
+
+```
+ignoreConditionalTestsDisabled.ts:13:13 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━━━━━━━━━━━━━
+
+  i Use ?? instead of ||.
+  
+    12 │ // `while` test
+  > 13 │ while (null || b) {
+       │             ^^
+    14 │   break;
+    15 │ }
+  
+  i The || operator checks for all falsy values (including 0, '', and false), while ?? only checks for null and undefined.
+  
+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
+  
+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
+  
+  i Safe fix: Replace || with ??.
+  
+    11 11 │   
+    12 12 │   // `while` test
+    13    │ - while·(null·||·b)·{
+       13 │ + while·(null·??·b)·{
+    14 14 │     break;
+    15 15 │   }
+  
+
+```
+
+```
+ignoreConditionalTestsDisabled.ts:18:13 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━━━━━━━━━━━━━
+
+  i Use ?? instead of ||.
+  
+    17 │ // `for` test
+  > 18 │ for (; null || c; ) {
+       │             ^^
+    19 │   break;
+    20 │ }
+  
+  i The || operator checks for all falsy values (including 0, '', and false), while ?? only checks for null and undefined.
+  
+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
+  
+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
+  
+  i Safe fix: Replace || with ??.
+  
+    16 16 │   
+    17 17 │   // `for` test
+    18    │ - for·(;·null·||·c;·)·{
+       18 │ + for·(;·null·??·c;·)·{
+    19 19 │     break;
+    20 20 │   }
+  
+
+```
+
+```
+ignoreConditionalTestsDisabled.ts:25:15 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━━━━━━━━━━━━━
+
+  i Use ?? instead of ||.
+  
+    23 │ do {
+    24 │   break;
+  > 25 │ } while (null || 'fallback');
+       │               ^^
+    26 │ 
+    27 │ // Ternary test
+  
+  i The || operator checks for all falsy values (including 0, '', and false), while ?? only checks for null and undefined.
+  
+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
+  
+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
+  
+  i Safe fix: Replace || with ??.
+  
+    23 23 │   do {
+    24 24 │     break;
+    25    │ - }·while·(null·||·'fallback');
+       25 │ + }·while·(null·??·'fallback');
+    26 26 │   
+    27 27 │   // Ternary test
+  
+
+```
+
+```
+ignoreConditionalTestsDisabled.ts:28:22 lint/nursery/useNullishCoalescing  FIXABLE  ━━━━━━━━━━━━━━━━
+
+  i Use ?? instead of ||.
+  
+    27 │ // Ternary test
+  > 28 │ const result = (null || 42) ? 'yes' : 'no';
+       │                      ^^
+    29 │ 
+  
+  i The || operator checks for all falsy values (including 0, '', and false), while ?? only checks for null and undefined.
+  
+  i This rule is still being actively worked on, so it may be missing features or have rough edges. Visit https://github.com/biomejs/biome/issues/8043 for more information or to report possible bugs.
+  
+  i This rule belongs to the nursery group, which means it is not yet stable and may change in the future. Visit https://biomejs.dev/linter/#nursery for more information.
+  
+  i Safe fix: Replace || with ??.
+  
+    26 26 │   
+    27 27 │   // Ternary test
+    28    │ - const·result·=·(null·||·42)·?·'yes'·:·'no';
+       28 │ + const·result·=·(null·??·42)·?·'yes'·:·'no';
+    29 29 │   
+  
+
+```

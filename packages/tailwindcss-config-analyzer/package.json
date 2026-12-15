@@ -1,0 +1,22 @@
+{
+  "name": "tailwindcss-config-analyzer",
+  "version": "0.0.0",
+  "description": "Tools to introspect Tailwind CSS configurations for integration with Biome",
+  "private": true,
+  "license": "MIT OR Apache-2.0",
+  "author": "Dani Guardiola",
+  "type": "module",
+  "dependencies": {
+    "tailwindcss": "4.3.3"
+  },
+  "scripts": {
+    "build": "tsc",
+    "execute:v4": "tsx src/v4/generate-tailwind-preset-v4.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "read-package-up": "12.0.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

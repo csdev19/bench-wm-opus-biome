@@ -1,0 +1,65 @@
+---
+source: crates/biome_js_analyze/tests/spec_tests.rs
+expression: invalid.cjs
+---
+# Input
+```cjs
+const withBoundArguments = function() {
+	const arguments = 10;
+	return arguments;
+}
+
+for (var f = function (k) { return k in c; } in obj) {}
+
+```
+
+# Diagnostics
+```
+invalid.cjs:1:28 lint/complexity/useArrowFunction  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This function expression can be turned into an arrow function.
+  
+  > 1 │ const withBoundArguments = function() {
+      │                            ^^^^^^^^^^^^
+  > 2 │ 	const arguments = 10;
+  > 3 │ 	return arguments;
+  > 4 │ }
+      │ ^
+    5 │ 
+    6 │ for (var f = function (k) { return k in c; } in obj) {}
+  
+  i Function expressions that don't use this can be turned into arrow functions.
+  
+  i Safe fix: Use an arrow function instead.
+  
+    1   │ - const·withBoundArguments·=·function()·{
+      1 │ + const·withBoundArguments·=·()·=>·{
+    2 2 │   	const arguments = 10;
+    3 3 │   	return arguments;
+  
+
+```
+
+```
+invalid.cjs:6:14 lint/complexity/useArrowFunction  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ! This function expression can be turned into an arrow function.
+  
+    4 │ }
+    5 │ 
+  > 6 │ for (var f = function (k) { return k in c; } in obj) {}
+      │              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    7 │ 
+  
+  i Function expressions that don't use this can be turned into arrow functions.
+  
+  i Safe fix: Use an arrow function instead.
+  
+    4 4 │   }
+    5 5 │   
+    6   │ - for·(var·f·=·function·(k)·{·return·k·in·c;·}·in·obj)·{}
+      6 │ + for·(var·f·=·(k)·=>·(k·in·c)·in·obj)·{}
+    7 7 │   
+  
+
+```

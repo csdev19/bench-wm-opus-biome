@@ -1,0 +1,149 @@
+---
+source: crates/biome_json_analyze/tests/spec_tests.rs
+expression: invalid.json
+---
+# Input
+```json
+{
+	"foo": "",
+	"foo": "",
+	"foo": "",
+	"foo": "",
+	"new": {
+		"lorem": "",
+		"ipsum": "",
+		"lorem": ""
+	},
+	"escaped": {
+		"a": 1,
+		"\u0061": 2
+	},
+	"slash": {
+		"/": 1,
+		"\/": 2
+	}
+}
+
+```
+
+# Diagnostics
+```
+invalid.json:2:2 lint/suspicious/noDuplicateObjectKeys ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The key foo was already declared.
+  
+    1 │ {
+  > 2 │ 	"foo": "",
+      │ 	^^^^^
+    3 │ 	"foo": "",
+    4 │ 	"foo": "",
+  
+  i This is where a duplicated key was declared again.
+  
+    1 │ {
+    2 │ 	"foo": "",
+  > 3 │ 	"foo": "",
+      │ 	^^^^^
+    4 │ 	"foo": "",
+    5 │ 	"foo": "",
+  
+  i This is where a duplicated key was declared again.
+  
+    2 │ 	"foo": "",
+    3 │ 	"foo": "",
+  > 4 │ 	"foo": "",
+      │ 	^^^^^
+    5 │ 	"foo": "",
+    6 │ 	"new": {
+  
+  i This is where a duplicated key was declared again.
+  
+    3 │ 	"foo": "",
+    4 │ 	"foo": "",
+  > 5 │ 	"foo": "",
+      │ 	^^^^^
+    6 │ 	"new": {
+    7 │ 		"lorem": "",
+  
+  i If a key is defined multiple times, only the last definition takes effect. Previous definitions are ignored.
+  
+
+```
+
+```
+invalid.json:7:3 lint/suspicious/noDuplicateObjectKeys ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The key lorem was already declared.
+  
+    5 │ 	"foo": "",
+    6 │ 	"new": {
+  > 7 │ 		"lorem": "",
+      │ 		^^^^^^^
+    8 │ 		"ipsum": "",
+    9 │ 		"lorem": ""
+  
+  i This is where a duplicated key was declared again.
+  
+     7 │ 		"lorem": "",
+     8 │ 		"ipsum": "",
+   > 9 │ 		"lorem": ""
+       │ 		^^^^^^^
+    10 │ 	},
+    11 │ 	"escaped": {
+  
+  i If a key is defined multiple times, only the last definition takes effect. Previous definitions are ignored.
+  
+
+```
+
+```
+invalid.json:12:3 lint/suspicious/noDuplicateObjectKeys ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The key a was already declared.
+  
+    10 │ 	},
+    11 │ 	"escaped": {
+  > 12 │ 		"a": 1,
+       │ 		^^^
+    13 │ 		"\u0061": 2
+    14 │ 	},
+  
+  i This is where a duplicated key was declared again.
+  
+    11 │ 	"escaped": {
+    12 │ 		"a": 1,
+  > 13 │ 		"\u0061": 2
+       │ 		^^^^^^^^
+    14 │ 	},
+    15 │ 	"slash": {
+  
+  i If a key is defined multiple times, only the last definition takes effect. Previous definitions are ignored.
+  
+
+```
+
+```
+invalid.json:16:3 lint/suspicious/noDuplicateObjectKeys ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  × The key / was already declared.
+  
+    14 │ 	},
+    15 │ 	"slash": {
+  > 16 │ 		"/": 1,
+       │ 		^^^
+    17 │ 		"\/": 2
+    18 │ 	}
+  
+  i This is where a duplicated key was declared again.
+  
+    15 │ 	"slash": {
+    16 │ 		"/": 1,
+  > 17 │ 		"\/": 2
+       │ 		^^^^
+    18 │ 	}
+    19 │ }
+  
+  i If a key is defined multiple times, only the last definition takes effect. Previous definitions are ignored.
+  
+
+```

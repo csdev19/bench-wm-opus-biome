@@ -1,0 +1,33 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome lint --write --stdin-file-path file.svelte
+```
+
+# Input messages
+
+```block
+<script setup lang="ts">
+a == b;
+delete a.c;
+
+var foo: string = "";
+</script>
+<template></template>
+```
+
+# Emitted Messages
+
+```block
+<script setup lang="ts">
+a == b;
+delete a.c;
+
+var foo: string = "";
+</script>
+<template></template>
+```

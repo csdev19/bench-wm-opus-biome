@@ -1,0 +1,21 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome format --stdin-file-path=package-lock.json
+```
+
+# Input messages
+
+```block
+{ "name": "test" }
+```
+
+# Emitted Messages
+
+```block
+{ "name": "test" }
+```

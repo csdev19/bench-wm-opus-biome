@@ -1,0 +1,30 @@
+[package]
+name                 = "biome_parser"
+version.workspace    = true
+authors.workspace    = true
+edition.workspace    = true
+description          = "Biome's parser shared infrastructure"
+homepage.workspace   = true
+repository.workspace = true
+license.workspace    = true
+keywords.workspace   = true
+categories.workspace = true
+publish              = true
+
+[features]
+# Parsing on top of the Salsa database of `biome_db`.
+db = ["dep:biome_db", "dep:salsa"]
+
+[dependencies]
+biome_console       = { workspace = true }
+biome_db            = { workspace = true, optional = true }
+biome_diagnostics   = { workspace = true }
+biome_rowan         = { workspace = true }
+biome_unicode_table = { workspace = true }
+drop_bomb           = { workspace = true }
+enumflags2          = { workspace = true }
+salsa               = { workspace = true, optional = true }
+unicode-bom         = { workspace = true }
+
+[lints]
+workspace = true

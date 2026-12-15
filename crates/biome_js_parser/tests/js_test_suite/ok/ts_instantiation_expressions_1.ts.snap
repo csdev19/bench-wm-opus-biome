@@ -1,0 +1,2815 @@
+---
+source: crates/biome_js_parser/tests/spec_test.rs
+expression: snapshot
+---
+
+## Input
+
+```ts
+class A {
+ constructor() {
+   f<T> super();
+ }
+}
+f<TemplateStringsArray>``;
+f<T>(1);
+f<T> ?? 1;
+f<T> || 1;
+f<T> && 1;
+f<T> | 1;
+f<T> ^ 1;
+f<T> & 1;
+f<T> == f<T>;
+f<T> != f<T>;
+f<T> === f<T>;
+f<T> !== f<T>;
+f<T> <= f<T>;
+f<T> << f<T>;
+f<T> instanceof f<T>;
+f<T> in {};
+f<T> as {};
+f<T> satisfies {};
+f<T> * f<T>;
+f<T> / f<T>;
+f<T> % f<T>;
+f<T> ** f<T>;
+f < T > +f<T>;
+f < T > -f<T>;
+f < T > this;
+f < T > null;
+f < T > true;
+f < T > false;
+f < T > 1;
+f < T > 123n;
+f < T > [];
+f < T > {};
+f < T > function test() {};
+f < T > class A {};
+f < T > new A();
+f<T> / 1;
+f < T > +1;
+f < T > -1;
+f < T > ~1;
+f < T > !1;
+f < T > someIdentifier;
+f < T > delete a[field];
+f < T > typeof MyClass;
+f < T > void a;
+f<T> <= 1;
+f < T > (await 1);
+f < T > import.meta;
+f < T > import("123");
+a < b >> c;
+f = h >>> 0 < j >>> 0;
+
+```
+
+
+## AST
+
+```
+JsModule {
+    bom_token: missing (optional),
+    interpreter_token: missing (optional),
+    directives: JsDirectiveList [],
+    items: JsModuleItemList [
+        JsClassDeclaration {
+            decorators: JsDecoratorList [],
+            abstract_token: missing (optional),
+            class_token: CLASS_KW@0..6 "class" [] [Whitespace(" ")],
+            id: JsIdentifierBinding {
+                name_token: IDENT@6..8 "A" [] [Whitespace(" ")],
+            },
+            type_parameters: missing (optional),
+            extends_clause: missing (optional),
+            implements_clause: missing (optional),
+            l_curly_token: L_CURLY@8..9 "{" [] [],
+            members: JsClassMemberList [
+                JsConstructorClassMember {
+                    modifiers: JsConstructorModifierList [],
+                    name: JsLiteralMemberName {
+                        value: IDENT@9..22 "constructor" [Newline("\n"), Whitespace(" ")] [],
+                    },
+                    parameters: JsConstructorParameters {
+                        l_paren_token: L_PAREN@22..23 "(" [] [],
+                        parameters: JsConstructorParameterList [],
+                        r_paren_token: R_PAREN@23..25 ")" [] [Whitespace(" ")],
+                    },
+                    body: JsFunctionBody {
+                        l_curly_token: L_CURLY@25..26 "{" [] [],
+                        directives: JsDirectiveList [],
+                        statements: JsStatementList [
+                            JsExpressionStatement {
+                                expression: JsBinaryExpression {
+                                    left: JsBinaryExpression {
+                                        left: JsIdentifierExpression {
+                                            name: JsReferenceIdentifier {
+                                                value_token: IDENT@26..31 "f" [Newline("\n"), Whitespace("   ")] [],
+                                            },
+                                        },
+                                        operator_token: L_ANGLE@31..32 "<" [] [],
+                                        right: JsIdentifierExpression {
+                                            name: JsReferenceIdentifier {
+                                                value_token: IDENT@32..33 "T" [] [],
+                                            },
+                                        },
+                                    },
+                                    operator_token: R_ANGLE@33..35 ">" [] [Whitespace(" ")],
+                                    right: JsCallExpression {
+                                        callee: JsSuperExpression {
+                                            super_token: SUPER_KW@35..40 "super" [] [],
+                                        },
+                                        optional_chain_token: missing (optional),
+                                        type_arguments: missing (optional),
+                                        arguments: JsCallArguments {
+                                            l_paren_token: L_PAREN@40..41 "(" [] [],
+                                            args: JsCallArgumentList [],
+                                            r_paren_token: R_PAREN@41..42 ")" [] [],
+                                        },
+                                    },
+                                },
+                                semicolon_token: SEMICOLON@42..43 ";" [] [],
+                            },
+                        ],
+                        r_curly_token: R_CURLY@43..46 "}" [Newline("\n"), Whitespace(" ")] [],
+                    },
+                },
+            ],
+            r_curly_token: R_CURLY@46..48 "}" [Newline("\n")] [],
+        },
+        JsExpressionStatement {
+            expression: JsTemplateExpression {
+                tag: JsIdentifierExpression {
+                    name: JsReferenceIdentifier {
+                        value_token: IDENT@48..50 "f" [Newline("\n")] [],
+                    },
+                },
+                type_arguments: TsTypeArguments {
+                    l_angle_token: L_ANGLE@50..51 "<" [] [],
+                    ts_type_argument_list: TsTypeArgumentList [
+                        TsReferenceType {
+                            name: JsReferenceIdentifier {
+                                value_token: IDENT@51..71 "TemplateStringsArray" [] [],
+                            },
+                            type_arguments: missing (optional),
+                        },
+                    ],
+                    r_angle_token: R_ANGLE@71..72 ">" [] [],
+                },
+                l_tick_token: BACKTICK@72..73 "`" [] [],
+                elements: JsTemplateElementList [],
+                r_tick_token: BACKTICK@73..74 "`" [] [],
+            },
+            semicolon_token: SEMICOLON@74..75 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsCallExpression {
+                callee: JsIdentifierExpression {
+                    name: JsReferenceIdentifier {
+                        value_token: IDENT@75..77 "f" [Newline("\n")] [],
+                    },
+                },
+                optional_chain_token: missing (optional),
+                type_arguments: TsTypeArguments {
+                    l_angle_token: L_ANGLE@77..78 "<" [] [],
+                    ts_type_argument_list: TsTypeArgumentList [
+                        TsReferenceType {
+                            name: JsReferenceIdentifier {
+                                value_token: IDENT@78..79 "T" [] [],
+                            },
+                            type_arguments: missing (optional),
+                        },
+                    ],
+                    r_angle_token: R_ANGLE@79..80 ">" [] [],
+                },
+                arguments: JsCallArguments {
+                    l_paren_token: L_PAREN@80..81 "(" [] [],
+                    args: JsCallArgumentList [
+                        JsNumberLiteralExpression {
+                            value_token: JS_NUMBER_LITERAL@81..82 "1" [] [],
+                        },
+                    ],
+                    r_paren_token: R_PAREN@82..83 ")" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@83..84 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsLogicalExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@84..86 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@86..87 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@87..88 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@88..90 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: QUESTION2@90..93 "??" [] [Whitespace(" ")],
+                right: JsNumberLiteralExpression {
+                    value_token: JS_NUMBER_LITERAL@93..94 "1" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@94..95 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsLogicalExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@95..97 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@97..98 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@98..99 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@99..101 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: PIPE2@101..104 "||" [] [Whitespace(" ")],
+                right: JsNumberLiteralExpression {
+                    value_token: JS_NUMBER_LITERAL@104..105 "1" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@105..106 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsLogicalExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@106..108 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@108..109 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@109..110 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@110..112 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: AMP2@112..115 "&&" [] [Whitespace(" ")],
+                right: JsNumberLiteralExpression {
+                    value_token: JS_NUMBER_LITERAL@115..116 "1" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@116..117 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@117..119 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@119..120 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@120..121 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@121..123 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: PIPE@123..125 "|" [] [Whitespace(" ")],
+                right: JsNumberLiteralExpression {
+                    value_token: JS_NUMBER_LITERAL@125..126 "1" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@126..127 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@127..129 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@129..130 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@130..131 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@131..133 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: CARET@133..135 "^" [] [Whitespace(" ")],
+                right: JsNumberLiteralExpression {
+                    value_token: JS_NUMBER_LITERAL@135..136 "1" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@136..137 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@137..139 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@139..140 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@140..141 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@141..143 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: AMP@143..145 "&" [] [Whitespace(" ")],
+                right: JsNumberLiteralExpression {
+                    value_token: JS_NUMBER_LITERAL@145..146 "1" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@146..147 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@147..149 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@149..150 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@150..151 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@151..153 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: EQ2@153..156 "==" [] [Whitespace(" ")],
+                right: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@156..157 "f" [] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@157..158 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@158..159 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@159..160 ">" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@160..161 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@161..163 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@163..164 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@164..165 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@165..167 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: NEQ@167..170 "!=" [] [Whitespace(" ")],
+                right: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@170..171 "f" [] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@171..172 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@172..173 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@173..174 ">" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@174..175 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@175..177 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@177..178 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@178..179 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@179..181 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: EQ3@181..185 "===" [] [Whitespace(" ")],
+                right: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@185..186 "f" [] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@186..187 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@187..188 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@188..189 ">" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@189..190 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@190..192 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@192..193 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@193..194 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@194..196 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: NEQ2@196..200 "!==" [] [Whitespace(" ")],
+                right: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@200..201 "f" [] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@201..202 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@202..203 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@203..204 ">" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@204..205 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@205..207 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@207..208 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@208..209 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@209..211 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: LTEQ@211..214 "<=" [] [Whitespace(" ")],
+                right: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@214..215 "f" [] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@215..216 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@216..217 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@217..218 ">" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@218..219 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@219..221 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@221..222 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@222..223 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@223..225 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: SHL@225..228 "<<" [] [Whitespace(" ")],
+                right: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@228..229 "f" [] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@229..230 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@230..231 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@231..232 ">" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@232..233 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsInstanceofExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@233..235 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@235..236 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@236..237 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@237..239 ">" [] [Whitespace(" ")],
+                    },
+                },
+                instanceof_token: INSTANCEOF_KW@239..250 "instanceof" [] [Whitespace(" ")],
+                right: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@250..251 "f" [] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@251..252 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@252..253 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@253..254 ">" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@254..255 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsInExpression {
+                property: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@255..257 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@257..258 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@258..259 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@259..261 ">" [] [Whitespace(" ")],
+                    },
+                },
+                in_token: IN_KW@261..264 "in" [] [Whitespace(" ")],
+                object: JsObjectExpression {
+                    l_curly_token: L_CURLY@264..265 "{" [] [],
+                    members: JsObjectMemberList [],
+                    r_curly_token: R_CURLY@265..266 "}" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@266..267 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: TsAsExpression {
+                expression: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@267..269 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@269..270 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@270..271 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@271..273 ">" [] [Whitespace(" ")],
+                    },
+                },
+                as_token: AS_KW@273..276 "as" [] [Whitespace(" ")],
+                ty: TsObjectType {
+                    l_curly_token: L_CURLY@276..277 "{" [] [],
+                    members: TsTypeMemberList [],
+                    r_curly_token: R_CURLY@277..278 "}" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@278..279 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: TsSatisfiesExpression {
+                expression: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@279..281 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@281..282 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@282..283 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@283..285 ">" [] [Whitespace(" ")],
+                    },
+                },
+                satisfies_token: SATISFIES_KW@285..295 "satisfies" [] [Whitespace(" ")],
+                ty: TsObjectType {
+                    l_curly_token: L_CURLY@295..296 "{" [] [],
+                    members: TsTypeMemberList [],
+                    r_curly_token: R_CURLY@296..297 "}" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@297..298 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@298..300 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@300..301 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@301..302 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@302..304 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: STAR@304..306 "*" [] [Whitespace(" ")],
+                right: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@306..307 "f" [] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@307..308 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@308..309 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@309..310 ">" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@310..311 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@311..313 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@313..314 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@314..315 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@315..317 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: SLASH@317..319 "/" [] [Whitespace(" ")],
+                right: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@319..320 "f" [] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@320..321 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@321..322 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@322..323 ">" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@323..324 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@324..326 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@326..327 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@327..328 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@328..330 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: PERCENT@330..332 "%" [] [Whitespace(" ")],
+                right: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@332..333 "f" [] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@333..334 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@334..335 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@335..336 ">" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@336..337 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@337..339 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@339..340 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@340..341 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@341..343 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: STAR2@343..346 "**" [] [Whitespace(" ")],
+                right: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@346..347 "f" [] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@347..348 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@348..349 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@349..350 ">" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@350..351 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@351..354 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@354..356 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@356..358 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@358..360 ">" [] [Whitespace(" ")],
+                right: JsUnaryExpression {
+                    operator_token: PLUS@360..361 "+" [] [],
+                    argument: TsInstantiationExpression {
+                        expression: JsIdentifierExpression {
+                            name: JsReferenceIdentifier {
+                                value_token: IDENT@361..362 "f" [] [],
+                            },
+                        },
+                        arguments: TsTypeArguments {
+                            l_angle_token: L_ANGLE@362..363 "<" [] [],
+                            ts_type_argument_list: TsTypeArgumentList [
+                                TsReferenceType {
+                                    name: JsReferenceIdentifier {
+                                        value_token: IDENT@363..364 "T" [] [],
+                                    },
+                                    type_arguments: missing (optional),
+                                },
+                            ],
+                            r_angle_token: R_ANGLE@364..365 ">" [] [],
+                        },
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@365..366 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@366..369 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@369..371 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@371..373 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@373..375 ">" [] [Whitespace(" ")],
+                right: JsUnaryExpression {
+                    operator_token: MINUS@375..376 "-" [] [],
+                    argument: TsInstantiationExpression {
+                        expression: JsIdentifierExpression {
+                            name: JsReferenceIdentifier {
+                                value_token: IDENT@376..377 "f" [] [],
+                            },
+                        },
+                        arguments: TsTypeArguments {
+                            l_angle_token: L_ANGLE@377..378 "<" [] [],
+                            ts_type_argument_list: TsTypeArgumentList [
+                                TsReferenceType {
+                                    name: JsReferenceIdentifier {
+                                        value_token: IDENT@378..379 "T" [] [],
+                                    },
+                                    type_arguments: missing (optional),
+                                },
+                            ],
+                            r_angle_token: R_ANGLE@379..380 ">" [] [],
+                        },
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@380..381 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@381..384 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@384..386 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@386..388 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@388..390 ">" [] [Whitespace(" ")],
+                right: JsThisExpression {
+                    this_token: THIS_KW@390..394 "this" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@394..395 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@395..398 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@398..400 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@400..402 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@402..404 ">" [] [Whitespace(" ")],
+                right: JsNullLiteralExpression {
+                    value_token: NULL_KW@404..408 "null" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@408..409 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@409..412 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@412..414 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@414..416 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@416..418 ">" [] [Whitespace(" ")],
+                right: JsBooleanLiteralExpression {
+                    value_token: TRUE_KW@418..422 "true" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@422..423 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@423..426 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@426..428 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@428..430 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@430..432 ">" [] [Whitespace(" ")],
+                right: JsBooleanLiteralExpression {
+                    value_token: FALSE_KW@432..437 "false" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@437..438 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@438..441 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@441..443 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@443..445 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@445..447 ">" [] [Whitespace(" ")],
+                right: JsNumberLiteralExpression {
+                    value_token: JS_NUMBER_LITERAL@447..448 "1" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@448..449 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@449..452 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@452..454 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@454..456 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@456..458 ">" [] [Whitespace(" ")],
+                right: JsBigintLiteralExpression {
+                    value_token: JS_BIGINT_LITERAL@458..462 "123n" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@462..463 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@463..466 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@466..468 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@468..470 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@470..472 ">" [] [Whitespace(" ")],
+                right: JsArrayExpression {
+                    l_brack_token: L_BRACK@472..473 "[" [] [],
+                    elements: JsArrayElementList [],
+                    r_brack_token: R_BRACK@473..474 "]" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@474..475 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@475..478 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@478..480 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@480..482 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@482..484 ">" [] [Whitespace(" ")],
+                right: JsObjectExpression {
+                    l_curly_token: L_CURLY@484..485 "{" [] [],
+                    members: JsObjectMemberList [],
+                    r_curly_token: R_CURLY@485..486 "}" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@486..487 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@487..490 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@490..492 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@492..494 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@494..496 ">" [] [Whitespace(" ")],
+                right: JsFunctionExpression {
+                    async_token: missing (optional),
+                    function_token: FUNCTION_KW@496..505 "function" [] [Whitespace(" ")],
+                    star_token: missing (optional),
+                    id: JsIdentifierBinding {
+                        name_token: IDENT@505..509 "test" [] [],
+                    },
+                    type_parameters: missing (optional),
+                    parameters: JsParameters {
+                        l_paren_token: L_PAREN@509..510 "(" [] [],
+                        items: JsParameterList [],
+                        r_paren_token: R_PAREN@510..512 ")" [] [Whitespace(" ")],
+                    },
+                    return_type_annotation: missing (optional),
+                    body: JsFunctionBody {
+                        l_curly_token: L_CURLY@512..513 "{" [] [],
+                        directives: JsDirectiveList [],
+                        statements: JsStatementList [],
+                        r_curly_token: R_CURLY@513..514 "}" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@514..515 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@515..518 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@518..520 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@520..522 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@522..524 ">" [] [Whitespace(" ")],
+                right: JsClassExpression {
+                    decorators: JsDecoratorList [],
+                    class_token: CLASS_KW@524..530 "class" [] [Whitespace(" ")],
+                    id: JsIdentifierBinding {
+                        name_token: IDENT@530..532 "A" [] [Whitespace(" ")],
+                    },
+                    type_parameters: missing (optional),
+                    extends_clause: missing (optional),
+                    implements_clause: missing (optional),
+                    l_curly_token: L_CURLY@532..533 "{" [] [],
+                    members: JsClassMemberList [],
+                    r_curly_token: R_CURLY@533..534 "}" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@534..535 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@535..538 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@538..540 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@540..542 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@542..544 ">" [] [Whitespace(" ")],
+                right: JsNewExpression {
+                    new_token: NEW_KW@544..548 "new" [] [Whitespace(" ")],
+                    callee: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@548..549 "A" [] [],
+                        },
+                    },
+                    type_arguments: missing (optional),
+                    arguments: JsCallArguments {
+                        l_paren_token: L_PAREN@549..550 "(" [] [],
+                        args: JsCallArgumentList [],
+                        r_paren_token: R_PAREN@550..551 ")" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@551..552 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@552..554 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@554..555 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@555..556 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@556..558 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: SLASH@558..560 "/" [] [Whitespace(" ")],
+                right: JsNumberLiteralExpression {
+                    value_token: JS_NUMBER_LITERAL@560..561 "1" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@561..562 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@562..565 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@565..567 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@567..569 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@569..571 ">" [] [Whitespace(" ")],
+                right: JsUnaryExpression {
+                    operator_token: PLUS@571..572 "+" [] [],
+                    argument: JsNumberLiteralExpression {
+                        value_token: JS_NUMBER_LITERAL@572..573 "1" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@573..574 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@574..577 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@577..579 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@579..581 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@581..583 ">" [] [Whitespace(" ")],
+                right: JsUnaryExpression {
+                    operator_token: MINUS@583..584 "-" [] [],
+                    argument: JsNumberLiteralExpression {
+                        value_token: JS_NUMBER_LITERAL@584..585 "1" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@585..586 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@586..589 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@589..591 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@591..593 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@593..595 ">" [] [Whitespace(" ")],
+                right: JsUnaryExpression {
+                    operator_token: TILDE@595..596 "~" [] [],
+                    argument: JsNumberLiteralExpression {
+                        value_token: JS_NUMBER_LITERAL@596..597 "1" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@597..598 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@598..601 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@601..603 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@603..605 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@605..607 ">" [] [Whitespace(" ")],
+                right: JsUnaryExpression {
+                    operator_token: BANG@607..608 "!" [] [],
+                    argument: JsNumberLiteralExpression {
+                        value_token: JS_NUMBER_LITERAL@608..609 "1" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@609..610 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@610..613 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@613..615 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@615..617 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@617..619 ">" [] [Whitespace(" ")],
+                right: JsIdentifierExpression {
+                    name: JsReferenceIdentifier {
+                        value_token: IDENT@619..633 "someIdentifier" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@633..634 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@634..637 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@637..639 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@639..641 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@641..643 ">" [] [Whitespace(" ")],
+                right: JsUnaryExpression {
+                    operator_token: DELETE_KW@643..650 "delete" [] [Whitespace(" ")],
+                    argument: JsComputedMemberExpression {
+                        object: JsIdentifierExpression {
+                            name: JsReferenceIdentifier {
+                                value_token: IDENT@650..651 "a" [] [],
+                            },
+                        },
+                        optional_chain_token: missing (optional),
+                        l_brack_token: L_BRACK@651..652 "[" [] [],
+                        member: JsIdentifierExpression {
+                            name: JsReferenceIdentifier {
+                                value_token: IDENT@652..657 "field" [] [],
+                            },
+                        },
+                        r_brack_token: R_BRACK@657..658 "]" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@658..659 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@659..662 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@662..664 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@664..666 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@666..668 ">" [] [Whitespace(" ")],
+                right: JsUnaryExpression {
+                    operator_token: TYPEOF_KW@668..675 "typeof" [] [Whitespace(" ")],
+                    argument: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@675..682 "MyClass" [] [],
+                        },
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@682..683 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@683..686 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@686..688 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@688..690 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@690..692 ">" [] [Whitespace(" ")],
+                right: JsUnaryExpression {
+                    operator_token: VOID_KW@692..697 "void" [] [Whitespace(" ")],
+                    argument: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@697..698 "a" [] [],
+                        },
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@698..699 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: TsInstantiationExpression {
+                    expression: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@699..701 "f" [Newline("\n")] [],
+                        },
+                    },
+                    arguments: TsTypeArguments {
+                        l_angle_token: L_ANGLE@701..702 "<" [] [],
+                        ts_type_argument_list: TsTypeArgumentList [
+                            TsReferenceType {
+                                name: JsReferenceIdentifier {
+                                    value_token: IDENT@702..703 "T" [] [],
+                                },
+                                type_arguments: missing (optional),
+                            },
+                        ],
+                        r_angle_token: R_ANGLE@703..705 ">" [] [Whitespace(" ")],
+                    },
+                },
+                operator_token: LTEQ@705..708 "<=" [] [Whitespace(" ")],
+                right: JsNumberLiteralExpression {
+                    value_token: JS_NUMBER_LITERAL@708..709 "1" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@709..710 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsCallExpression {
+                callee: JsIdentifierExpression {
+                    name: JsReferenceIdentifier {
+                        value_token: IDENT@710..713 "f" [Newline("\n")] [Whitespace(" ")],
+                    },
+                },
+                optional_chain_token: missing (optional),
+                type_arguments: TsTypeArguments {
+                    l_angle_token: L_ANGLE@713..715 "<" [] [Whitespace(" ")],
+                    ts_type_argument_list: TsTypeArgumentList [
+                        TsReferenceType {
+                            name: JsReferenceIdentifier {
+                                value_token: IDENT@715..717 "T" [] [Whitespace(" ")],
+                            },
+                            type_arguments: missing (optional),
+                        },
+                    ],
+                    r_angle_token: R_ANGLE@717..719 ">" [] [Whitespace(" ")],
+                },
+                arguments: JsCallArguments {
+                    l_paren_token: L_PAREN@719..720 "(" [] [],
+                    args: JsCallArgumentList [
+                        JsAwaitExpression {
+                            await_token: AWAIT_KW@720..726 "await" [] [Whitespace(" ")],
+                            argument: JsNumberLiteralExpression {
+                                value_token: JS_NUMBER_LITERAL@726..727 "1" [] [],
+                            },
+                        },
+                    ],
+                    r_paren_token: R_PAREN@727..728 ")" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@728..729 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@729..732 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@732..734 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@734..736 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@736..738 ">" [] [Whitespace(" ")],
+                right: JsImportMetaExpression {
+                    import_token: IMPORT_KW@738..744 "import" [] [],
+                    dot_token: DOT@744..745 "." [] [],
+                    meta_token: META@745..749 "meta" [] [],
+                },
+            },
+            semicolon_token: SEMICOLON@749..750 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@750..753 "f" [Newline("\n")] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@753..755 "<" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@755..757 "T" [] [Whitespace(" ")],
+                        },
+                    },
+                },
+                operator_token: R_ANGLE@757..759 ">" [] [Whitespace(" ")],
+                right: JsImportCallExpression {
+                    import_token: IMPORT_KW@759..765 "import" [] [],
+                    dot_token: missing (optional),
+                    phase: missing (optional),
+                    arguments: JsCallArguments {
+                        l_paren_token: L_PAREN@765..766 "(" [] [],
+                        args: JsCallArgumentList [
+                            JsStringLiteralExpression {
+                                value_token: JS_STRING_LITERAL@766..771 "\"123\"" [] [],
+                            },
+                        ],
+                        r_paren_token: R_PAREN@771..772 ")" [] [],
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@772..773 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsBinaryExpression {
+                left: JsIdentifierExpression {
+                    name: JsReferenceIdentifier {
+                        value_token: IDENT@773..776 "a" [Newline("\n")] [Whitespace(" ")],
+                    },
+                },
+                operator_token: L_ANGLE@776..778 "<" [] [Whitespace(" ")],
+                right: JsBinaryExpression {
+                    left: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@778..780 "b" [] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: SHR@780..783 ">>" [] [Whitespace(" ")],
+                    right: JsIdentifierExpression {
+                        name: JsReferenceIdentifier {
+                            value_token: IDENT@783..784 "c" [] [],
+                        },
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@784..785 ";" [] [],
+        },
+        JsExpressionStatement {
+            expression: JsAssignmentExpression {
+                left: JsIdentifierAssignment {
+                    name_token: IDENT@785..788 "f" [Newline("\n")] [Whitespace(" ")],
+                },
+                operator_token: EQ@788..790 "=" [] [Whitespace(" ")],
+                right: JsBinaryExpression {
+                    left: JsBinaryExpression {
+                        left: JsIdentifierExpression {
+                            name: JsReferenceIdentifier {
+                                value_token: IDENT@790..792 "h" [] [Whitespace(" ")],
+                            },
+                        },
+                        operator_token: USHR@792..796 ">>>" [] [Whitespace(" ")],
+                        right: JsNumberLiteralExpression {
+                            value_token: JS_NUMBER_LITERAL@796..798 "0" [] [Whitespace(" ")],
+                        },
+                    },
+                    operator_token: L_ANGLE@798..800 "<" [] [Whitespace(" ")],
+                    right: JsBinaryExpression {
+                        left: JsIdentifierExpression {
+                            name: JsReferenceIdentifier {
+                                value_token: IDENT@800..802 "j" [] [Whitespace(" ")],
+                            },
+                        },
+                        operator_token: USHR@802..806 ">>>" [] [Whitespace(" ")],
+                        right: JsNumberLiteralExpression {
+                            value_token: JS_NUMBER_LITERAL@806..807 "0" [] [],
+                        },
+                    },
+                },
+            },
+            semicolon_token: SEMICOLON@807..808 ";" [] [],
+        },
+    ],
+    eof_token: EOF@808..809 "" [Newline("\n")] [],
+}
+```
+
+## CST
+
+```
+0: JS_MODULE@0..809
+  0: (empty)
+  1: (empty)
+  2: JS_DIRECTIVE_LIST@0..0
+  3: JS_MODULE_ITEM_LIST@0..808
+    0: JS_CLASS_DECLARATION@0..48
+      0: JS_DECORATOR_LIST@0..0
+      1: (empty)
+      2: CLASS_KW@0..6 "class" [] [Whitespace(" ")]
+      3: JS_IDENTIFIER_BINDING@6..8
+        0: IDENT@6..8 "A" [] [Whitespace(" ")]
+      4: (empty)
+      5: (empty)
+      6: (empty)
+      7: L_CURLY@8..9 "{" [] []
+      8: JS_CLASS_MEMBER_LIST@9..46
+        0: JS_CONSTRUCTOR_CLASS_MEMBER@9..46
+          0: JS_CONSTRUCTOR_MODIFIER_LIST@9..9
+          1: JS_LITERAL_MEMBER_NAME@9..22
+            0: IDENT@9..22 "constructor" [Newline("\n"), Whitespace(" ")] []
+          2: JS_CONSTRUCTOR_PARAMETERS@22..25
+            0: L_PAREN@22..23 "(" [] []
+            1: JS_CONSTRUCTOR_PARAMETER_LIST@23..23
+            2: R_PAREN@23..25 ")" [] [Whitespace(" ")]
+          3: JS_FUNCTION_BODY@25..46
+            0: L_CURLY@25..26 "{" [] []
+            1: JS_DIRECTIVE_LIST@26..26
+            2: JS_STATEMENT_LIST@26..43
+              0: JS_EXPRESSION_STATEMENT@26..43
+                0: JS_BINARY_EXPRESSION@26..42
+                  0: JS_BINARY_EXPRESSION@26..33
+                    0: JS_IDENTIFIER_EXPRESSION@26..31
+                      0: JS_REFERENCE_IDENTIFIER@26..31
+                        0: IDENT@26..31 "f" [Newline("\n"), Whitespace("   ")] []
+                    1: L_ANGLE@31..32 "<" [] []
+                    2: JS_IDENTIFIER_EXPRESSION@32..33
+                      0: JS_REFERENCE_IDENTIFIER@32..33
+                        0: IDENT@32..33 "T" [] []
+                  1: R_ANGLE@33..35 ">" [] [Whitespace(" ")]
+                  2: JS_CALL_EXPRESSION@35..42
+                    0: JS_SUPER_EXPRESSION@35..40
+                      0: SUPER_KW@35..40 "super" [] []
+                    1: (empty)
+                    2: (empty)
+                    3: JS_CALL_ARGUMENTS@40..42
+                      0: L_PAREN@40..41 "(" [] []
+                      1: JS_CALL_ARGUMENT_LIST@41..41
+                      2: R_PAREN@41..42 ")" [] []
+                1: SEMICOLON@42..43 ";" [] []
+            3: R_CURLY@43..46 "}" [Newline("\n"), Whitespace(" ")] []
+      9: R_CURLY@46..48 "}" [Newline("\n")] []
+    1: JS_EXPRESSION_STATEMENT@48..75
+      0: JS_TEMPLATE_EXPRESSION@48..74
+        0: JS_IDENTIFIER_EXPRESSION@48..50
+          0: JS_REFERENCE_IDENTIFIER@48..50
+            0: IDENT@48..50 "f" [Newline("\n")] []
+        1: TS_TYPE_ARGUMENTS@50..72
+          0: L_ANGLE@50..51 "<" [] []
+          1: TS_TYPE_ARGUMENT_LIST@51..71
+            0: TS_REFERENCE_TYPE@51..71
+              0: JS_REFERENCE_IDENTIFIER@51..71
+                0: IDENT@51..71 "TemplateStringsArray" [] []
+              1: (empty)
+          2: R_ANGLE@71..72 ">" [] []
+        2: BACKTICK@72..73 "`" [] []
+        3: JS_TEMPLATE_ELEMENT_LIST@73..73
+        4: BACKTICK@73..74 "`" [] []
+      1: SEMICOLON@74..75 ";" [] []
+    2: JS_EXPRESSION_STATEMENT@75..84
+      0: JS_CALL_EXPRESSION@75..83
+        0: JS_IDENTIFIER_EXPRESSION@75..77
+          0: JS_REFERENCE_IDENTIFIER@75..77
+            0: IDENT@75..77 "f" [Newline("\n")] []
+        1: (empty)
+        2: TS_TYPE_ARGUMENTS@77..80
+          0: L_ANGLE@77..78 "<" [] []
+          1: TS_TYPE_ARGUMENT_LIST@78..79
+            0: TS_REFERENCE_TYPE@78..79
+              0: JS_REFERENCE_IDENTIFIER@78..79
+                0: IDENT@78..79 "T" [] []
+              1: (empty)
+          2: R_ANGLE@79..80 ">" [] []
+        3: JS_CALL_ARGUMENTS@80..83
+          0: L_PAREN@80..81 "(" [] []
+          1: JS_CALL_ARGUMENT_LIST@81..82
+            0: JS_NUMBER_LITERAL_EXPRESSION@81..82
+              0: JS_NUMBER_LITERAL@81..82 "1" [] []
+          2: R_PAREN@82..83 ")" [] []
+      1: SEMICOLON@83..84 ";" [] []
+    3: JS_EXPRESSION_STATEMENT@84..95
+      0: JS_LOGICAL_EXPRESSION@84..94
+        0: TS_INSTANTIATION_EXPRESSION@84..90
+          0: JS_IDENTIFIER_EXPRESSION@84..86
+            0: JS_REFERENCE_IDENTIFIER@84..86
+              0: IDENT@84..86 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@86..90
+            0: L_ANGLE@86..87 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@87..88
+              0: TS_REFERENCE_TYPE@87..88
+                0: JS_REFERENCE_IDENTIFIER@87..88
+                  0: IDENT@87..88 "T" [] []
+                1: (empty)
+            2: R_ANGLE@88..90 ">" [] [Whitespace(" ")]
+        1: QUESTION2@90..93 "??" [] [Whitespace(" ")]
+        2: JS_NUMBER_LITERAL_EXPRESSION@93..94
+          0: JS_NUMBER_LITERAL@93..94 "1" [] []
+      1: SEMICOLON@94..95 ";" [] []
+    4: JS_EXPRESSION_STATEMENT@95..106
+      0: JS_LOGICAL_EXPRESSION@95..105
+        0: TS_INSTANTIATION_EXPRESSION@95..101
+          0: JS_IDENTIFIER_EXPRESSION@95..97
+            0: JS_REFERENCE_IDENTIFIER@95..97
+              0: IDENT@95..97 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@97..101
+            0: L_ANGLE@97..98 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@98..99
+              0: TS_REFERENCE_TYPE@98..99
+                0: JS_REFERENCE_IDENTIFIER@98..99
+                  0: IDENT@98..99 "T" [] []
+                1: (empty)
+            2: R_ANGLE@99..101 ">" [] [Whitespace(" ")]
+        1: PIPE2@101..104 "||" [] [Whitespace(" ")]
+        2: JS_NUMBER_LITERAL_EXPRESSION@104..105
+          0: JS_NUMBER_LITERAL@104..105 "1" [] []
+      1: SEMICOLON@105..106 ";" [] []
+    5: JS_EXPRESSION_STATEMENT@106..117
+      0: JS_LOGICAL_EXPRESSION@106..116
+        0: TS_INSTANTIATION_EXPRESSION@106..112
+          0: JS_IDENTIFIER_EXPRESSION@106..108
+            0: JS_REFERENCE_IDENTIFIER@106..108
+              0: IDENT@106..108 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@108..112
+            0: L_ANGLE@108..109 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@109..110
+              0: TS_REFERENCE_TYPE@109..110
+                0: JS_REFERENCE_IDENTIFIER@109..110
+                  0: IDENT@109..110 "T" [] []
+                1: (empty)
+            2: R_ANGLE@110..112 ">" [] [Whitespace(" ")]
+        1: AMP2@112..115 "&&" [] [Whitespace(" ")]
+        2: JS_NUMBER_LITERAL_EXPRESSION@115..116
+          0: JS_NUMBER_LITERAL@115..116 "1" [] []
+      1: SEMICOLON@116..117 ";" [] []
+    6: JS_EXPRESSION_STATEMENT@117..127
+      0: JS_BINARY_EXPRESSION@117..126
+        0: TS_INSTANTIATION_EXPRESSION@117..123
+          0: JS_IDENTIFIER_EXPRESSION@117..119
+            0: JS_REFERENCE_IDENTIFIER@117..119
+              0: IDENT@117..119 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@119..123
+            0: L_ANGLE@119..120 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@120..121
+              0: TS_REFERENCE_TYPE@120..121
+                0: JS_REFERENCE_IDENTIFIER@120..121
+                  0: IDENT@120..121 "T" [] []
+                1: (empty)
+            2: R_ANGLE@121..123 ">" [] [Whitespace(" ")]
+        1: PIPE@123..125 "|" [] [Whitespace(" ")]
+        2: JS_NUMBER_LITERAL_EXPRESSION@125..126
+          0: JS_NUMBER_LITERAL@125..126 "1" [] []
+      1: SEMICOLON@126..127 ";" [] []
+    7: JS_EXPRESSION_STATEMENT@127..137
+      0: JS_BINARY_EXPRESSION@127..136
+        0: TS_INSTANTIATION_EXPRESSION@127..133
+          0: JS_IDENTIFIER_EXPRESSION@127..129
+            0: JS_REFERENCE_IDENTIFIER@127..129
+              0: IDENT@127..129 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@129..133
+            0: L_ANGLE@129..130 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@130..131
+              0: TS_REFERENCE_TYPE@130..131
+                0: JS_REFERENCE_IDENTIFIER@130..131
+                  0: IDENT@130..131 "T" [] []
+                1: (empty)
+            2: R_ANGLE@131..133 ">" [] [Whitespace(" ")]
+        1: CARET@133..135 "^" [] [Whitespace(" ")]
+        2: JS_NUMBER_LITERAL_EXPRESSION@135..136
+          0: JS_NUMBER_LITERAL@135..136 "1" [] []
+      1: SEMICOLON@136..137 ";" [] []
+    8: JS_EXPRESSION_STATEMENT@137..147
+      0: JS_BINARY_EXPRESSION@137..146
+        0: TS_INSTANTIATION_EXPRESSION@137..143
+          0: JS_IDENTIFIER_EXPRESSION@137..139
+            0: JS_REFERENCE_IDENTIFIER@137..139
+              0: IDENT@137..139 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@139..143
+            0: L_ANGLE@139..140 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@140..141
+              0: TS_REFERENCE_TYPE@140..141
+                0: JS_REFERENCE_IDENTIFIER@140..141
+                  0: IDENT@140..141 "T" [] []
+                1: (empty)
+            2: R_ANGLE@141..143 ">" [] [Whitespace(" ")]
+        1: AMP@143..145 "&" [] [Whitespace(" ")]
+        2: JS_NUMBER_LITERAL_EXPRESSION@145..146
+          0: JS_NUMBER_LITERAL@145..146 "1" [] []
+      1: SEMICOLON@146..147 ";" [] []
+    9: JS_EXPRESSION_STATEMENT@147..161
+      0: JS_BINARY_EXPRESSION@147..160
+        0: TS_INSTANTIATION_EXPRESSION@147..153
+          0: JS_IDENTIFIER_EXPRESSION@147..149
+            0: JS_REFERENCE_IDENTIFIER@147..149
+              0: IDENT@147..149 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@149..153
+            0: L_ANGLE@149..150 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@150..151
+              0: TS_REFERENCE_TYPE@150..151
+                0: JS_REFERENCE_IDENTIFIER@150..151
+                  0: IDENT@150..151 "T" [] []
+                1: (empty)
+            2: R_ANGLE@151..153 ">" [] [Whitespace(" ")]
+        1: EQ2@153..156 "==" [] [Whitespace(" ")]
+        2: TS_INSTANTIATION_EXPRESSION@156..160
+          0: JS_IDENTIFIER_EXPRESSION@156..157
+            0: JS_REFERENCE_IDENTIFIER@156..157
+              0: IDENT@156..157 "f" [] []
+          1: TS_TYPE_ARGUMENTS@157..160
+            0: L_ANGLE@157..158 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@158..159
+              0: TS_REFERENCE_TYPE@158..159
+                0: JS_REFERENCE_IDENTIFIER@158..159
+                  0: IDENT@158..159 "T" [] []
+                1: (empty)
+            2: R_ANGLE@159..160 ">" [] []
+      1: SEMICOLON@160..161 ";" [] []
+    10: JS_EXPRESSION_STATEMENT@161..175
+      0: JS_BINARY_EXPRESSION@161..174
+        0: TS_INSTANTIATION_EXPRESSION@161..167
+          0: JS_IDENTIFIER_EXPRESSION@161..163
+            0: JS_REFERENCE_IDENTIFIER@161..163
+              0: IDENT@161..163 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@163..167
+            0: L_ANGLE@163..164 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@164..165
+              0: TS_REFERENCE_TYPE@164..165
+                0: JS_REFERENCE_IDENTIFIER@164..165
+                  0: IDENT@164..165 "T" [] []
+                1: (empty)
+            2: R_ANGLE@165..167 ">" [] [Whitespace(" ")]
+        1: NEQ@167..170 "!=" [] [Whitespace(" ")]
+        2: TS_INSTANTIATION_EXPRESSION@170..174
+          0: JS_IDENTIFIER_EXPRESSION@170..171
+            0: JS_REFERENCE_IDENTIFIER@170..171
+              0: IDENT@170..171 "f" [] []
+          1: TS_TYPE_ARGUMENTS@171..174
+            0: L_ANGLE@171..172 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@172..173
+              0: TS_REFERENCE_TYPE@172..173
+                0: JS_REFERENCE_IDENTIFIER@172..173
+                  0: IDENT@172..173 "T" [] []
+                1: (empty)
+            2: R_ANGLE@173..174 ">" [] []
+      1: SEMICOLON@174..175 ";" [] []
+    11: JS_EXPRESSION_STATEMENT@175..190
+      0: JS_BINARY_EXPRESSION@175..189
+        0: TS_INSTANTIATION_EXPRESSION@175..181
+          0: JS_IDENTIFIER_EXPRESSION@175..177
+            0: JS_REFERENCE_IDENTIFIER@175..177
+              0: IDENT@175..177 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@177..181
+            0: L_ANGLE@177..178 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@178..179
+              0: TS_REFERENCE_TYPE@178..179
+                0: JS_REFERENCE_IDENTIFIER@178..179
+                  0: IDENT@178..179 "T" [] []
+                1: (empty)
+            2: R_ANGLE@179..181 ">" [] [Whitespace(" ")]
+        1: EQ3@181..185 "===" [] [Whitespace(" ")]
+        2: TS_INSTANTIATION_EXPRESSION@185..189
+          0: JS_IDENTIFIER_EXPRESSION@185..186
+            0: JS_REFERENCE_IDENTIFIER@185..186
+              0: IDENT@185..186 "f" [] []
+          1: TS_TYPE_ARGUMENTS@186..189
+            0: L_ANGLE@186..187 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@187..188
+              0: TS_REFERENCE_TYPE@187..188
+                0: JS_REFERENCE_IDENTIFIER@187..188
+                  0: IDENT@187..188 "T" [] []
+                1: (empty)
+            2: R_ANGLE@188..189 ">" [] []
+      1: SEMICOLON@189..190 ";" [] []
+    12: JS_EXPRESSION_STATEMENT@190..205
+      0: JS_BINARY_EXPRESSION@190..204
+        0: TS_INSTANTIATION_EXPRESSION@190..196
+          0: JS_IDENTIFIER_EXPRESSION@190..192
+            0: JS_REFERENCE_IDENTIFIER@190..192
+              0: IDENT@190..192 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@192..196
+            0: L_ANGLE@192..193 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@193..194
+              0: TS_REFERENCE_TYPE@193..194
+                0: JS_REFERENCE_IDENTIFIER@193..194
+                  0: IDENT@193..194 "T" [] []
+                1: (empty)
+            2: R_ANGLE@194..196 ">" [] [Whitespace(" ")]
+        1: NEQ2@196..200 "!==" [] [Whitespace(" ")]
+        2: TS_INSTANTIATION_EXPRESSION@200..204
+          0: JS_IDENTIFIER_EXPRESSION@200..201
+            0: JS_REFERENCE_IDENTIFIER@200..201
+              0: IDENT@200..201 "f" [] []
+          1: TS_TYPE_ARGUMENTS@201..204
+            0: L_ANGLE@201..202 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@202..203
+              0: TS_REFERENCE_TYPE@202..203
+                0: JS_REFERENCE_IDENTIFIER@202..203
+                  0: IDENT@202..203 "T" [] []
+                1: (empty)
+            2: R_ANGLE@203..204 ">" [] []
+      1: SEMICOLON@204..205 ";" [] []
+    13: JS_EXPRESSION_STATEMENT@205..219
+      0: JS_BINARY_EXPRESSION@205..218
+        0: TS_INSTANTIATION_EXPRESSION@205..211
+          0: JS_IDENTIFIER_EXPRESSION@205..207
+            0: JS_REFERENCE_IDENTIFIER@205..207
+              0: IDENT@205..207 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@207..211
+            0: L_ANGLE@207..208 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@208..209
+              0: TS_REFERENCE_TYPE@208..209
+                0: JS_REFERENCE_IDENTIFIER@208..209
+                  0: IDENT@208..209 "T" [] []
+                1: (empty)
+            2: R_ANGLE@209..211 ">" [] [Whitespace(" ")]
+        1: LTEQ@211..214 "<=" [] [Whitespace(" ")]
+        2: TS_INSTANTIATION_EXPRESSION@214..218
+          0: JS_IDENTIFIER_EXPRESSION@214..215
+            0: JS_REFERENCE_IDENTIFIER@214..215
+              0: IDENT@214..215 "f" [] []
+          1: TS_TYPE_ARGUMENTS@215..218
+            0: L_ANGLE@215..216 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@216..217
+              0: TS_REFERENCE_TYPE@216..217
+                0: JS_REFERENCE_IDENTIFIER@216..217
+                  0: IDENT@216..217 "T" [] []
+                1: (empty)
+            2: R_ANGLE@217..218 ">" [] []
+      1: SEMICOLON@218..219 ";" [] []
+    14: JS_EXPRESSION_STATEMENT@219..233
+      0: JS_BINARY_EXPRESSION@219..232
+        0: TS_INSTANTIATION_EXPRESSION@219..225
+          0: JS_IDENTIFIER_EXPRESSION@219..221
+            0: JS_REFERENCE_IDENTIFIER@219..221
+              0: IDENT@219..221 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@221..225
+            0: L_ANGLE@221..222 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@222..223
+              0: TS_REFERENCE_TYPE@222..223
+                0: JS_REFERENCE_IDENTIFIER@222..223
+                  0: IDENT@222..223 "T" [] []
+                1: (empty)
+            2: R_ANGLE@223..225 ">" [] [Whitespace(" ")]
+        1: SHL@225..228 "<<" [] [Whitespace(" ")]
+        2: TS_INSTANTIATION_EXPRESSION@228..232
+          0: JS_IDENTIFIER_EXPRESSION@228..229
+            0: JS_REFERENCE_IDENTIFIER@228..229
+              0: IDENT@228..229 "f" [] []
+          1: TS_TYPE_ARGUMENTS@229..232
+            0: L_ANGLE@229..230 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@230..231
+              0: TS_REFERENCE_TYPE@230..231
+                0: JS_REFERENCE_IDENTIFIER@230..231
+                  0: IDENT@230..231 "T" [] []
+                1: (empty)
+            2: R_ANGLE@231..232 ">" [] []
+      1: SEMICOLON@232..233 ";" [] []
+    15: JS_EXPRESSION_STATEMENT@233..255
+      0: JS_INSTANCEOF_EXPRESSION@233..254
+        0: TS_INSTANTIATION_EXPRESSION@233..239
+          0: JS_IDENTIFIER_EXPRESSION@233..235
+            0: JS_REFERENCE_IDENTIFIER@233..235
+              0: IDENT@233..235 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@235..239
+            0: L_ANGLE@235..236 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@236..237
+              0: TS_REFERENCE_TYPE@236..237
+                0: JS_REFERENCE_IDENTIFIER@236..237
+                  0: IDENT@236..237 "T" [] []
+                1: (empty)
+            2: R_ANGLE@237..239 ">" [] [Whitespace(" ")]
+        1: INSTANCEOF_KW@239..250 "instanceof" [] [Whitespace(" ")]
+        2: TS_INSTANTIATION_EXPRESSION@250..254
+          0: JS_IDENTIFIER_EXPRESSION@250..251
+            0: JS_REFERENCE_IDENTIFIER@250..251
+              0: IDENT@250..251 "f" [] []
+          1: TS_TYPE_ARGUMENTS@251..254
+            0: L_ANGLE@251..252 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@252..253
+              0: TS_REFERENCE_TYPE@252..253
+                0: JS_REFERENCE_IDENTIFIER@252..253
+                  0: IDENT@252..253 "T" [] []
+                1: (empty)
+            2: R_ANGLE@253..254 ">" [] []
+      1: SEMICOLON@254..255 ";" [] []
+    16: JS_EXPRESSION_STATEMENT@255..267
+      0: JS_IN_EXPRESSION@255..266
+        0: TS_INSTANTIATION_EXPRESSION@255..261
+          0: JS_IDENTIFIER_EXPRESSION@255..257
+            0: JS_REFERENCE_IDENTIFIER@255..257
+              0: IDENT@255..257 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@257..261
+            0: L_ANGLE@257..258 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@258..259
+              0: TS_REFERENCE_TYPE@258..259
+                0: JS_REFERENCE_IDENTIFIER@258..259
+                  0: IDENT@258..259 "T" [] []
+                1: (empty)
+            2: R_ANGLE@259..261 ">" [] [Whitespace(" ")]
+        1: IN_KW@261..264 "in" [] [Whitespace(" ")]
+        2: JS_OBJECT_EXPRESSION@264..266
+          0: L_CURLY@264..265 "{" [] []
+          1: JS_OBJECT_MEMBER_LIST@265..265
+          2: R_CURLY@265..266 "}" [] []
+      1: SEMICOLON@266..267 ";" [] []
+    17: JS_EXPRESSION_STATEMENT@267..279
+      0: TS_AS_EXPRESSION@267..278
+        0: TS_INSTANTIATION_EXPRESSION@267..273
+          0: JS_IDENTIFIER_EXPRESSION@267..269
+            0: JS_REFERENCE_IDENTIFIER@267..269
+              0: IDENT@267..269 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@269..273
+            0: L_ANGLE@269..270 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@270..271
+              0: TS_REFERENCE_TYPE@270..271
+                0: JS_REFERENCE_IDENTIFIER@270..271
+                  0: IDENT@270..271 "T" [] []
+                1: (empty)
+            2: R_ANGLE@271..273 ">" [] [Whitespace(" ")]
+        1: AS_KW@273..276 "as" [] [Whitespace(" ")]
+        2: TS_OBJECT_TYPE@276..278
+          0: L_CURLY@276..277 "{" [] []
+          1: TS_TYPE_MEMBER_LIST@277..277
+          2: R_CURLY@277..278 "}" [] []
+      1: SEMICOLON@278..279 ";" [] []
+    18: JS_EXPRESSION_STATEMENT@279..298
+      0: TS_SATISFIES_EXPRESSION@279..297
+        0: TS_INSTANTIATION_EXPRESSION@279..285
+          0: JS_IDENTIFIER_EXPRESSION@279..281
+            0: JS_REFERENCE_IDENTIFIER@279..281
+              0: IDENT@279..281 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@281..285
+            0: L_ANGLE@281..282 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@282..283
+              0: TS_REFERENCE_TYPE@282..283
+                0: JS_REFERENCE_IDENTIFIER@282..283
+                  0: IDENT@282..283 "T" [] []
+                1: (empty)
+            2: R_ANGLE@283..285 ">" [] [Whitespace(" ")]
+        1: SATISFIES_KW@285..295 "satisfies" [] [Whitespace(" ")]
+        2: TS_OBJECT_TYPE@295..297
+          0: L_CURLY@295..296 "{" [] []
+          1: TS_TYPE_MEMBER_LIST@296..296
+          2: R_CURLY@296..297 "}" [] []
+      1: SEMICOLON@297..298 ";" [] []
+    19: JS_EXPRESSION_STATEMENT@298..311
+      0: JS_BINARY_EXPRESSION@298..310
+        0: TS_INSTANTIATION_EXPRESSION@298..304
+          0: JS_IDENTIFIER_EXPRESSION@298..300
+            0: JS_REFERENCE_IDENTIFIER@298..300
+              0: IDENT@298..300 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@300..304
+            0: L_ANGLE@300..301 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@301..302
+              0: TS_REFERENCE_TYPE@301..302
+                0: JS_REFERENCE_IDENTIFIER@301..302
+                  0: IDENT@301..302 "T" [] []
+                1: (empty)
+            2: R_ANGLE@302..304 ">" [] [Whitespace(" ")]
+        1: STAR@304..306 "*" [] [Whitespace(" ")]
+        2: TS_INSTANTIATION_EXPRESSION@306..310
+          0: JS_IDENTIFIER_EXPRESSION@306..307
+            0: JS_REFERENCE_IDENTIFIER@306..307
+              0: IDENT@306..307 "f" [] []
+          1: TS_TYPE_ARGUMENTS@307..310
+            0: L_ANGLE@307..308 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@308..309
+              0: TS_REFERENCE_TYPE@308..309
+                0: JS_REFERENCE_IDENTIFIER@308..309
+                  0: IDENT@308..309 "T" [] []
+                1: (empty)
+            2: R_ANGLE@309..310 ">" [] []
+      1: SEMICOLON@310..311 ";" [] []
+    20: JS_EXPRESSION_STATEMENT@311..324
+      0: JS_BINARY_EXPRESSION@311..323
+        0: TS_INSTANTIATION_EXPRESSION@311..317
+          0: JS_IDENTIFIER_EXPRESSION@311..313
+            0: JS_REFERENCE_IDENTIFIER@311..313
+              0: IDENT@311..313 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@313..317
+            0: L_ANGLE@313..314 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@314..315
+              0: TS_REFERENCE_TYPE@314..315
+                0: JS_REFERENCE_IDENTIFIER@314..315
+                  0: IDENT@314..315 "T" [] []
+                1: (empty)
+            2: R_ANGLE@315..317 ">" [] [Whitespace(" ")]
+        1: SLASH@317..319 "/" [] [Whitespace(" ")]
+        2: TS_INSTANTIATION_EXPRESSION@319..323
+          0: JS_IDENTIFIER_EXPRESSION@319..320
+            0: JS_REFERENCE_IDENTIFIER@319..320
+              0: IDENT@319..320 "f" [] []
+          1: TS_TYPE_ARGUMENTS@320..323
+            0: L_ANGLE@320..321 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@321..322
+              0: TS_REFERENCE_TYPE@321..322
+                0: JS_REFERENCE_IDENTIFIER@321..322
+                  0: IDENT@321..322 "T" [] []
+                1: (empty)
+            2: R_ANGLE@322..323 ">" [] []
+      1: SEMICOLON@323..324 ";" [] []
+    21: JS_EXPRESSION_STATEMENT@324..337
+      0: JS_BINARY_EXPRESSION@324..336
+        0: TS_INSTANTIATION_EXPRESSION@324..330
+          0: JS_IDENTIFIER_EXPRESSION@324..326
+            0: JS_REFERENCE_IDENTIFIER@324..326
+              0: IDENT@324..326 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@326..330
+            0: L_ANGLE@326..327 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@327..328
+              0: TS_REFERENCE_TYPE@327..328
+                0: JS_REFERENCE_IDENTIFIER@327..328
+                  0: IDENT@327..328 "T" [] []
+                1: (empty)
+            2: R_ANGLE@328..330 ">" [] [Whitespace(" ")]
+        1: PERCENT@330..332 "%" [] [Whitespace(" ")]
+        2: TS_INSTANTIATION_EXPRESSION@332..336
+          0: JS_IDENTIFIER_EXPRESSION@332..333
+            0: JS_REFERENCE_IDENTIFIER@332..333
+              0: IDENT@332..333 "f" [] []
+          1: TS_TYPE_ARGUMENTS@333..336
+            0: L_ANGLE@333..334 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@334..335
+              0: TS_REFERENCE_TYPE@334..335
+                0: JS_REFERENCE_IDENTIFIER@334..335
+                  0: IDENT@334..335 "T" [] []
+                1: (empty)
+            2: R_ANGLE@335..336 ">" [] []
+      1: SEMICOLON@336..337 ";" [] []
+    22: JS_EXPRESSION_STATEMENT@337..351
+      0: JS_BINARY_EXPRESSION@337..350
+        0: TS_INSTANTIATION_EXPRESSION@337..343
+          0: JS_IDENTIFIER_EXPRESSION@337..339
+            0: JS_REFERENCE_IDENTIFIER@337..339
+              0: IDENT@337..339 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@339..343
+            0: L_ANGLE@339..340 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@340..341
+              0: TS_REFERENCE_TYPE@340..341
+                0: JS_REFERENCE_IDENTIFIER@340..341
+                  0: IDENT@340..341 "T" [] []
+                1: (empty)
+            2: R_ANGLE@341..343 ">" [] [Whitespace(" ")]
+        1: STAR2@343..346 "**" [] [Whitespace(" ")]
+        2: TS_INSTANTIATION_EXPRESSION@346..350
+          0: JS_IDENTIFIER_EXPRESSION@346..347
+            0: JS_REFERENCE_IDENTIFIER@346..347
+              0: IDENT@346..347 "f" [] []
+          1: TS_TYPE_ARGUMENTS@347..350
+            0: L_ANGLE@347..348 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@348..349
+              0: TS_REFERENCE_TYPE@348..349
+                0: JS_REFERENCE_IDENTIFIER@348..349
+                  0: IDENT@348..349 "T" [] []
+                1: (empty)
+            2: R_ANGLE@349..350 ">" [] []
+      1: SEMICOLON@350..351 ";" [] []
+    23: JS_EXPRESSION_STATEMENT@351..366
+      0: JS_BINARY_EXPRESSION@351..365
+        0: JS_BINARY_EXPRESSION@351..358
+          0: JS_IDENTIFIER_EXPRESSION@351..354
+            0: JS_REFERENCE_IDENTIFIER@351..354
+              0: IDENT@351..354 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@354..356 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@356..358
+            0: JS_REFERENCE_IDENTIFIER@356..358
+              0: IDENT@356..358 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@358..360 ">" [] [Whitespace(" ")]
+        2: JS_UNARY_EXPRESSION@360..365
+          0: PLUS@360..361 "+" [] []
+          1: TS_INSTANTIATION_EXPRESSION@361..365
+            0: JS_IDENTIFIER_EXPRESSION@361..362
+              0: JS_REFERENCE_IDENTIFIER@361..362
+                0: IDENT@361..362 "f" [] []
+            1: TS_TYPE_ARGUMENTS@362..365
+              0: L_ANGLE@362..363 "<" [] []
+              1: TS_TYPE_ARGUMENT_LIST@363..364
+                0: TS_REFERENCE_TYPE@363..364
+                  0: JS_REFERENCE_IDENTIFIER@363..364
+                    0: IDENT@363..364 "T" [] []
+                  1: (empty)
+              2: R_ANGLE@364..365 ">" [] []
+      1: SEMICOLON@365..366 ";" [] []
+    24: JS_EXPRESSION_STATEMENT@366..381
+      0: JS_BINARY_EXPRESSION@366..380
+        0: JS_BINARY_EXPRESSION@366..373
+          0: JS_IDENTIFIER_EXPRESSION@366..369
+            0: JS_REFERENCE_IDENTIFIER@366..369
+              0: IDENT@366..369 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@369..371 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@371..373
+            0: JS_REFERENCE_IDENTIFIER@371..373
+              0: IDENT@371..373 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@373..375 ">" [] [Whitespace(" ")]
+        2: JS_UNARY_EXPRESSION@375..380
+          0: MINUS@375..376 "-" [] []
+          1: TS_INSTANTIATION_EXPRESSION@376..380
+            0: JS_IDENTIFIER_EXPRESSION@376..377
+              0: JS_REFERENCE_IDENTIFIER@376..377
+                0: IDENT@376..377 "f" [] []
+            1: TS_TYPE_ARGUMENTS@377..380
+              0: L_ANGLE@377..378 "<" [] []
+              1: TS_TYPE_ARGUMENT_LIST@378..379
+                0: TS_REFERENCE_TYPE@378..379
+                  0: JS_REFERENCE_IDENTIFIER@378..379
+                    0: IDENT@378..379 "T" [] []
+                  1: (empty)
+              2: R_ANGLE@379..380 ">" [] []
+      1: SEMICOLON@380..381 ";" [] []
+    25: JS_EXPRESSION_STATEMENT@381..395
+      0: JS_BINARY_EXPRESSION@381..394
+        0: JS_BINARY_EXPRESSION@381..388
+          0: JS_IDENTIFIER_EXPRESSION@381..384
+            0: JS_REFERENCE_IDENTIFIER@381..384
+              0: IDENT@381..384 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@384..386 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@386..388
+            0: JS_REFERENCE_IDENTIFIER@386..388
+              0: IDENT@386..388 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@388..390 ">" [] [Whitespace(" ")]
+        2: JS_THIS_EXPRESSION@390..394
+          0: THIS_KW@390..394 "this" [] []
+      1: SEMICOLON@394..395 ";" [] []
+    26: JS_EXPRESSION_STATEMENT@395..409
+      0: JS_BINARY_EXPRESSION@395..408
+        0: JS_BINARY_EXPRESSION@395..402
+          0: JS_IDENTIFIER_EXPRESSION@395..398
+            0: JS_REFERENCE_IDENTIFIER@395..398
+              0: IDENT@395..398 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@398..400 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@400..402
+            0: JS_REFERENCE_IDENTIFIER@400..402
+              0: IDENT@400..402 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@402..404 ">" [] [Whitespace(" ")]
+        2: JS_NULL_LITERAL_EXPRESSION@404..408
+          0: NULL_KW@404..408 "null" [] []
+      1: SEMICOLON@408..409 ";" [] []
+    27: JS_EXPRESSION_STATEMENT@409..423
+      0: JS_BINARY_EXPRESSION@409..422
+        0: JS_BINARY_EXPRESSION@409..416
+          0: JS_IDENTIFIER_EXPRESSION@409..412
+            0: JS_REFERENCE_IDENTIFIER@409..412
+              0: IDENT@409..412 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@412..414 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@414..416
+            0: JS_REFERENCE_IDENTIFIER@414..416
+              0: IDENT@414..416 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@416..418 ">" [] [Whitespace(" ")]
+        2: JS_BOOLEAN_LITERAL_EXPRESSION@418..422
+          0: TRUE_KW@418..422 "true" [] []
+      1: SEMICOLON@422..423 ";" [] []
+    28: JS_EXPRESSION_STATEMENT@423..438
+      0: JS_BINARY_EXPRESSION@423..437
+        0: JS_BINARY_EXPRESSION@423..430
+          0: JS_IDENTIFIER_EXPRESSION@423..426
+            0: JS_REFERENCE_IDENTIFIER@423..426
+              0: IDENT@423..426 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@426..428 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@428..430
+            0: JS_REFERENCE_IDENTIFIER@428..430
+              0: IDENT@428..430 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@430..432 ">" [] [Whitespace(" ")]
+        2: JS_BOOLEAN_LITERAL_EXPRESSION@432..437
+          0: FALSE_KW@432..437 "false" [] []
+      1: SEMICOLON@437..438 ";" [] []
+    29: JS_EXPRESSION_STATEMENT@438..449
+      0: JS_BINARY_EXPRESSION@438..448
+        0: JS_BINARY_EXPRESSION@438..445
+          0: JS_IDENTIFIER_EXPRESSION@438..441
+            0: JS_REFERENCE_IDENTIFIER@438..441
+              0: IDENT@438..441 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@441..443 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@443..445
+            0: JS_REFERENCE_IDENTIFIER@443..445
+              0: IDENT@443..445 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@445..447 ">" [] [Whitespace(" ")]
+        2: JS_NUMBER_LITERAL_EXPRESSION@447..448
+          0: JS_NUMBER_LITERAL@447..448 "1" [] []
+      1: SEMICOLON@448..449 ";" [] []
+    30: JS_EXPRESSION_STATEMENT@449..463
+      0: JS_BINARY_EXPRESSION@449..462
+        0: JS_BINARY_EXPRESSION@449..456
+          0: JS_IDENTIFIER_EXPRESSION@449..452
+            0: JS_REFERENCE_IDENTIFIER@449..452
+              0: IDENT@449..452 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@452..454 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@454..456
+            0: JS_REFERENCE_IDENTIFIER@454..456
+              0: IDENT@454..456 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@456..458 ">" [] [Whitespace(" ")]
+        2: JS_BIGINT_LITERAL_EXPRESSION@458..462
+          0: JS_BIGINT_LITERAL@458..462 "123n" [] []
+      1: SEMICOLON@462..463 ";" [] []
+    31: JS_EXPRESSION_STATEMENT@463..475
+      0: JS_BINARY_EXPRESSION@463..474
+        0: JS_BINARY_EXPRESSION@463..470
+          0: JS_IDENTIFIER_EXPRESSION@463..466
+            0: JS_REFERENCE_IDENTIFIER@463..466
+              0: IDENT@463..466 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@466..468 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@468..470
+            0: JS_REFERENCE_IDENTIFIER@468..470
+              0: IDENT@468..470 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@470..472 ">" [] [Whitespace(" ")]
+        2: JS_ARRAY_EXPRESSION@472..474
+          0: L_BRACK@472..473 "[" [] []
+          1: JS_ARRAY_ELEMENT_LIST@473..473
+          2: R_BRACK@473..474 "]" [] []
+      1: SEMICOLON@474..475 ";" [] []
+    32: JS_EXPRESSION_STATEMENT@475..487
+      0: JS_BINARY_EXPRESSION@475..486
+        0: JS_BINARY_EXPRESSION@475..482
+          0: JS_IDENTIFIER_EXPRESSION@475..478
+            0: JS_REFERENCE_IDENTIFIER@475..478
+              0: IDENT@475..478 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@478..480 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@480..482
+            0: JS_REFERENCE_IDENTIFIER@480..482
+              0: IDENT@480..482 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@482..484 ">" [] [Whitespace(" ")]
+        2: JS_OBJECT_EXPRESSION@484..486
+          0: L_CURLY@484..485 "{" [] []
+          1: JS_OBJECT_MEMBER_LIST@485..485
+          2: R_CURLY@485..486 "}" [] []
+      1: SEMICOLON@486..487 ";" [] []
+    33: JS_EXPRESSION_STATEMENT@487..515
+      0: JS_BINARY_EXPRESSION@487..514
+        0: JS_BINARY_EXPRESSION@487..494
+          0: JS_IDENTIFIER_EXPRESSION@487..490
+            0: JS_REFERENCE_IDENTIFIER@487..490
+              0: IDENT@487..490 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@490..492 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@492..494
+            0: JS_REFERENCE_IDENTIFIER@492..494
+              0: IDENT@492..494 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@494..496 ">" [] [Whitespace(" ")]
+        2: JS_FUNCTION_EXPRESSION@496..514
+          0: (empty)
+          1: FUNCTION_KW@496..505 "function" [] [Whitespace(" ")]
+          2: (empty)
+          3: JS_IDENTIFIER_BINDING@505..509
+            0: IDENT@505..509 "test" [] []
+          4: (empty)
+          5: JS_PARAMETERS@509..512
+            0: L_PAREN@509..510 "(" [] []
+            1: JS_PARAMETER_LIST@510..510
+            2: R_PAREN@510..512 ")" [] [Whitespace(" ")]
+          6: (empty)
+          7: JS_FUNCTION_BODY@512..514
+            0: L_CURLY@512..513 "{" [] []
+            1: JS_DIRECTIVE_LIST@513..513
+            2: JS_STATEMENT_LIST@513..513
+            3: R_CURLY@513..514 "}" [] []
+      1: SEMICOLON@514..515 ";" [] []
+    34: JS_EXPRESSION_STATEMENT@515..535
+      0: JS_BINARY_EXPRESSION@515..534
+        0: JS_BINARY_EXPRESSION@515..522
+          0: JS_IDENTIFIER_EXPRESSION@515..518
+            0: JS_REFERENCE_IDENTIFIER@515..518
+              0: IDENT@515..518 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@518..520 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@520..522
+            0: JS_REFERENCE_IDENTIFIER@520..522
+              0: IDENT@520..522 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@522..524 ">" [] [Whitespace(" ")]
+        2: JS_CLASS_EXPRESSION@524..534
+          0: JS_DECORATOR_LIST@524..524
+          1: CLASS_KW@524..530 "class" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_BINDING@530..532
+            0: IDENT@530..532 "A" [] [Whitespace(" ")]
+          3: (empty)
+          4: (empty)
+          5: (empty)
+          6: L_CURLY@532..533 "{" [] []
+          7: JS_CLASS_MEMBER_LIST@533..533
+          8: R_CURLY@533..534 "}" [] []
+      1: SEMICOLON@534..535 ";" [] []
+    35: JS_EXPRESSION_STATEMENT@535..552
+      0: JS_BINARY_EXPRESSION@535..551
+        0: JS_BINARY_EXPRESSION@535..542
+          0: JS_IDENTIFIER_EXPRESSION@535..538
+            0: JS_REFERENCE_IDENTIFIER@535..538
+              0: IDENT@535..538 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@538..540 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@540..542
+            0: JS_REFERENCE_IDENTIFIER@540..542
+              0: IDENT@540..542 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@542..544 ">" [] [Whitespace(" ")]
+        2: JS_NEW_EXPRESSION@544..551
+          0: NEW_KW@544..548 "new" [] [Whitespace(" ")]
+          1: JS_IDENTIFIER_EXPRESSION@548..549
+            0: JS_REFERENCE_IDENTIFIER@548..549
+              0: IDENT@548..549 "A" [] []
+          2: (empty)
+          3: JS_CALL_ARGUMENTS@549..551
+            0: L_PAREN@549..550 "(" [] []
+            1: JS_CALL_ARGUMENT_LIST@550..550
+            2: R_PAREN@550..551 ")" [] []
+      1: SEMICOLON@551..552 ";" [] []
+    36: JS_EXPRESSION_STATEMENT@552..562
+      0: JS_BINARY_EXPRESSION@552..561
+        0: TS_INSTANTIATION_EXPRESSION@552..558
+          0: JS_IDENTIFIER_EXPRESSION@552..554
+            0: JS_REFERENCE_IDENTIFIER@552..554
+              0: IDENT@552..554 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@554..558
+            0: L_ANGLE@554..555 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@555..556
+              0: TS_REFERENCE_TYPE@555..556
+                0: JS_REFERENCE_IDENTIFIER@555..556
+                  0: IDENT@555..556 "T" [] []
+                1: (empty)
+            2: R_ANGLE@556..558 ">" [] [Whitespace(" ")]
+        1: SLASH@558..560 "/" [] [Whitespace(" ")]
+        2: JS_NUMBER_LITERAL_EXPRESSION@560..561
+          0: JS_NUMBER_LITERAL@560..561 "1" [] []
+      1: SEMICOLON@561..562 ";" [] []
+    37: JS_EXPRESSION_STATEMENT@562..574
+      0: JS_BINARY_EXPRESSION@562..573
+        0: JS_BINARY_EXPRESSION@562..569
+          0: JS_IDENTIFIER_EXPRESSION@562..565
+            0: JS_REFERENCE_IDENTIFIER@562..565
+              0: IDENT@562..565 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@565..567 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@567..569
+            0: JS_REFERENCE_IDENTIFIER@567..569
+              0: IDENT@567..569 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@569..571 ">" [] [Whitespace(" ")]
+        2: JS_UNARY_EXPRESSION@571..573
+          0: PLUS@571..572 "+" [] []
+          1: JS_NUMBER_LITERAL_EXPRESSION@572..573
+            0: JS_NUMBER_LITERAL@572..573 "1" [] []
+      1: SEMICOLON@573..574 ";" [] []
+    38: JS_EXPRESSION_STATEMENT@574..586
+      0: JS_BINARY_EXPRESSION@574..585
+        0: JS_BINARY_EXPRESSION@574..581
+          0: JS_IDENTIFIER_EXPRESSION@574..577
+            0: JS_REFERENCE_IDENTIFIER@574..577
+              0: IDENT@574..577 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@577..579 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@579..581
+            0: JS_REFERENCE_IDENTIFIER@579..581
+              0: IDENT@579..581 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@581..583 ">" [] [Whitespace(" ")]
+        2: JS_UNARY_EXPRESSION@583..585
+          0: MINUS@583..584 "-" [] []
+          1: JS_NUMBER_LITERAL_EXPRESSION@584..585
+            0: JS_NUMBER_LITERAL@584..585 "1" [] []
+      1: SEMICOLON@585..586 ";" [] []
+    39: JS_EXPRESSION_STATEMENT@586..598
+      0: JS_BINARY_EXPRESSION@586..597
+        0: JS_BINARY_EXPRESSION@586..593
+          0: JS_IDENTIFIER_EXPRESSION@586..589
+            0: JS_REFERENCE_IDENTIFIER@586..589
+              0: IDENT@586..589 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@589..591 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@591..593
+            0: JS_REFERENCE_IDENTIFIER@591..593
+              0: IDENT@591..593 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@593..595 ">" [] [Whitespace(" ")]
+        2: JS_UNARY_EXPRESSION@595..597
+          0: TILDE@595..596 "~" [] []
+          1: JS_NUMBER_LITERAL_EXPRESSION@596..597
+            0: JS_NUMBER_LITERAL@596..597 "1" [] []
+      1: SEMICOLON@597..598 ";" [] []
+    40: JS_EXPRESSION_STATEMENT@598..610
+      0: JS_BINARY_EXPRESSION@598..609
+        0: JS_BINARY_EXPRESSION@598..605
+          0: JS_IDENTIFIER_EXPRESSION@598..601
+            0: JS_REFERENCE_IDENTIFIER@598..601
+              0: IDENT@598..601 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@601..603 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@603..605
+            0: JS_REFERENCE_IDENTIFIER@603..605
+              0: IDENT@603..605 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@605..607 ">" [] [Whitespace(" ")]
+        2: JS_UNARY_EXPRESSION@607..609
+          0: BANG@607..608 "!" [] []
+          1: JS_NUMBER_LITERAL_EXPRESSION@608..609
+            0: JS_NUMBER_LITERAL@608..609 "1" [] []
+      1: SEMICOLON@609..610 ";" [] []
+    41: JS_EXPRESSION_STATEMENT@610..634
+      0: JS_BINARY_EXPRESSION@610..633
+        0: JS_BINARY_EXPRESSION@610..617
+          0: JS_IDENTIFIER_EXPRESSION@610..613
+            0: JS_REFERENCE_IDENTIFIER@610..613
+              0: IDENT@610..613 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@613..615 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@615..617
+            0: JS_REFERENCE_IDENTIFIER@615..617
+              0: IDENT@615..617 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@617..619 ">" [] [Whitespace(" ")]
+        2: JS_IDENTIFIER_EXPRESSION@619..633
+          0: JS_REFERENCE_IDENTIFIER@619..633
+            0: IDENT@619..633 "someIdentifier" [] []
+      1: SEMICOLON@633..634 ";" [] []
+    42: JS_EXPRESSION_STATEMENT@634..659
+      0: JS_BINARY_EXPRESSION@634..658
+        0: JS_BINARY_EXPRESSION@634..641
+          0: JS_IDENTIFIER_EXPRESSION@634..637
+            0: JS_REFERENCE_IDENTIFIER@634..637
+              0: IDENT@634..637 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@637..639 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@639..641
+            0: JS_REFERENCE_IDENTIFIER@639..641
+              0: IDENT@639..641 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@641..643 ">" [] [Whitespace(" ")]
+        2: JS_UNARY_EXPRESSION@643..658
+          0: DELETE_KW@643..650 "delete" [] [Whitespace(" ")]
+          1: JS_COMPUTED_MEMBER_EXPRESSION@650..658
+            0: JS_IDENTIFIER_EXPRESSION@650..651
+              0: JS_REFERENCE_IDENTIFIER@650..651
+                0: IDENT@650..651 "a" [] []
+            1: (empty)
+            2: L_BRACK@651..652 "[" [] []
+            3: JS_IDENTIFIER_EXPRESSION@652..657
+              0: JS_REFERENCE_IDENTIFIER@652..657
+                0: IDENT@652..657 "field" [] []
+            4: R_BRACK@657..658 "]" [] []
+      1: SEMICOLON@658..659 ";" [] []
+    43: JS_EXPRESSION_STATEMENT@659..683
+      0: JS_BINARY_EXPRESSION@659..682
+        0: JS_BINARY_EXPRESSION@659..666
+          0: JS_IDENTIFIER_EXPRESSION@659..662
+            0: JS_REFERENCE_IDENTIFIER@659..662
+              0: IDENT@659..662 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@662..664 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@664..666
+            0: JS_REFERENCE_IDENTIFIER@664..666
+              0: IDENT@664..666 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@666..668 ">" [] [Whitespace(" ")]
+        2: JS_UNARY_EXPRESSION@668..682
+          0: TYPEOF_KW@668..675 "typeof" [] [Whitespace(" ")]
+          1: JS_IDENTIFIER_EXPRESSION@675..682
+            0: JS_REFERENCE_IDENTIFIER@675..682
+              0: IDENT@675..682 "MyClass" [] []
+      1: SEMICOLON@682..683 ";" [] []
+    44: JS_EXPRESSION_STATEMENT@683..699
+      0: JS_BINARY_EXPRESSION@683..698
+        0: JS_BINARY_EXPRESSION@683..690
+          0: JS_IDENTIFIER_EXPRESSION@683..686
+            0: JS_REFERENCE_IDENTIFIER@683..686
+              0: IDENT@683..686 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@686..688 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@688..690
+            0: JS_REFERENCE_IDENTIFIER@688..690
+              0: IDENT@688..690 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@690..692 ">" [] [Whitespace(" ")]
+        2: JS_UNARY_EXPRESSION@692..698
+          0: VOID_KW@692..697 "void" [] [Whitespace(" ")]
+          1: JS_IDENTIFIER_EXPRESSION@697..698
+            0: JS_REFERENCE_IDENTIFIER@697..698
+              0: IDENT@697..698 "a" [] []
+      1: SEMICOLON@698..699 ";" [] []
+    45: JS_EXPRESSION_STATEMENT@699..710
+      0: JS_BINARY_EXPRESSION@699..709
+        0: TS_INSTANTIATION_EXPRESSION@699..705
+          0: JS_IDENTIFIER_EXPRESSION@699..701
+            0: JS_REFERENCE_IDENTIFIER@699..701
+              0: IDENT@699..701 "f" [Newline("\n")] []
+          1: TS_TYPE_ARGUMENTS@701..705
+            0: L_ANGLE@701..702 "<" [] []
+            1: TS_TYPE_ARGUMENT_LIST@702..703
+              0: TS_REFERENCE_TYPE@702..703
+                0: JS_REFERENCE_IDENTIFIER@702..703
+                  0: IDENT@702..703 "T" [] []
+                1: (empty)
+            2: R_ANGLE@703..705 ">" [] [Whitespace(" ")]
+        1: LTEQ@705..708 "<=" [] [Whitespace(" ")]
+        2: JS_NUMBER_LITERAL_EXPRESSION@708..709
+          0: JS_NUMBER_LITERAL@708..709 "1" [] []
+      1: SEMICOLON@709..710 ";" [] []
+    46: JS_EXPRESSION_STATEMENT@710..729
+      0: JS_CALL_EXPRESSION@710..728
+        0: JS_IDENTIFIER_EXPRESSION@710..713
+          0: JS_REFERENCE_IDENTIFIER@710..713
+            0: IDENT@710..713 "f" [Newline("\n")] [Whitespace(" ")]
+        1: (empty)
+        2: TS_TYPE_ARGUMENTS@713..719
+          0: L_ANGLE@713..715 "<" [] [Whitespace(" ")]
+          1: TS_TYPE_ARGUMENT_LIST@715..717
+            0: TS_REFERENCE_TYPE@715..717
+              0: JS_REFERENCE_IDENTIFIER@715..717
+                0: IDENT@715..717 "T" [] [Whitespace(" ")]
+              1: (empty)
+          2: R_ANGLE@717..719 ">" [] [Whitespace(" ")]
+        3: JS_CALL_ARGUMENTS@719..728
+          0: L_PAREN@719..720 "(" [] []
+          1: JS_CALL_ARGUMENT_LIST@720..727
+            0: JS_AWAIT_EXPRESSION@720..727
+              0: AWAIT_KW@720..726 "await" [] [Whitespace(" ")]
+              1: JS_NUMBER_LITERAL_EXPRESSION@726..727
+                0: JS_NUMBER_LITERAL@726..727 "1" [] []
+          2: R_PAREN@727..728 ")" [] []
+      1: SEMICOLON@728..729 ";" [] []
+    47: JS_EXPRESSION_STATEMENT@729..750
+      0: JS_BINARY_EXPRESSION@729..749
+        0: JS_BINARY_EXPRESSION@729..736
+          0: JS_IDENTIFIER_EXPRESSION@729..732
+            0: JS_REFERENCE_IDENTIFIER@729..732
+              0: IDENT@729..732 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@732..734 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@734..736
+            0: JS_REFERENCE_IDENTIFIER@734..736
+              0: IDENT@734..736 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@736..738 ">" [] [Whitespace(" ")]
+        2: JS_IMPORT_META_EXPRESSION@738..749
+          0: IMPORT_KW@738..744 "import" [] []
+          1: DOT@744..745 "." [] []
+          2: META@745..749 "meta" [] []
+      1: SEMICOLON@749..750 ";" [] []
+    48: JS_EXPRESSION_STATEMENT@750..773
+      0: JS_BINARY_EXPRESSION@750..772
+        0: JS_BINARY_EXPRESSION@750..757
+          0: JS_IDENTIFIER_EXPRESSION@750..753
+            0: JS_REFERENCE_IDENTIFIER@750..753
+              0: IDENT@750..753 "f" [Newline("\n")] [Whitespace(" ")]
+          1: L_ANGLE@753..755 "<" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@755..757
+            0: JS_REFERENCE_IDENTIFIER@755..757
+              0: IDENT@755..757 "T" [] [Whitespace(" ")]
+        1: R_ANGLE@757..759 ">" [] [Whitespace(" ")]
+        2: JS_IMPORT_CALL_EXPRESSION@759..772
+          0: IMPORT_KW@759..765 "import" [] []
+          1: (empty)
+          2: (empty)
+          3: JS_CALL_ARGUMENTS@765..772
+            0: L_PAREN@765..766 "(" [] []
+            1: JS_CALL_ARGUMENT_LIST@766..771
+              0: JS_STRING_LITERAL_EXPRESSION@766..771
+                0: JS_STRING_LITERAL@766..771 "\"123\"" [] []
+            2: R_PAREN@771..772 ")" [] []
+      1: SEMICOLON@772..773 ";" [] []
+    49: JS_EXPRESSION_STATEMENT@773..785
+      0: JS_BINARY_EXPRESSION@773..784
+        0: JS_IDENTIFIER_EXPRESSION@773..776
+          0: JS_REFERENCE_IDENTIFIER@773..776
+            0: IDENT@773..776 "a" [Newline("\n")] [Whitespace(" ")]
+        1: L_ANGLE@776..778 "<" [] [Whitespace(" ")]
+        2: JS_BINARY_EXPRESSION@778..784
+          0: JS_IDENTIFIER_EXPRESSION@778..780
+            0: JS_REFERENCE_IDENTIFIER@778..780
+              0: IDENT@778..780 "b" [] [Whitespace(" ")]
+          1: SHR@780..783 ">>" [] [Whitespace(" ")]
+          2: JS_IDENTIFIER_EXPRESSION@783..784
+            0: JS_REFERENCE_IDENTIFIER@783..784
+              0: IDENT@783..784 "c" [] []
+      1: SEMICOLON@784..785 ";" [] []
+    50: JS_EXPRESSION_STATEMENT@785..808
+      0: JS_ASSIGNMENT_EXPRESSION@785..807
+        0: JS_IDENTIFIER_ASSIGNMENT@785..788
+          0: IDENT@785..788 "f" [Newline("\n")] [Whitespace(" ")]
+        1: EQ@788..790 "=" [] [Whitespace(" ")]
+        2: JS_BINARY_EXPRESSION@790..807
+          0: JS_BINARY_EXPRESSION@790..798
+            0: JS_IDENTIFIER_EXPRESSION@790..792
+              0: JS_REFERENCE_IDENTIFIER@790..792
+                0: IDENT@790..792 "h" [] [Whitespace(" ")]
+            1: USHR@792..796 ">>>" [] [Whitespace(" ")]
+            2: JS_NUMBER_LITERAL_EXPRESSION@796..798
+              0: JS_NUMBER_LITERAL@796..798 "0" [] [Whitespace(" ")]
+          1: L_ANGLE@798..800 "<" [] [Whitespace(" ")]
+          2: JS_BINARY_EXPRESSION@800..807
+            0: JS_IDENTIFIER_EXPRESSION@800..802
+              0: JS_REFERENCE_IDENTIFIER@800..802
+                0: IDENT@800..802 "j" [] [Whitespace(" ")]
+            1: USHR@802..806 ">>>" [] [Whitespace(" ")]
+            2: JS_NUMBER_LITERAL_EXPRESSION@806..807
+              0: JS_NUMBER_LITERAL@806..807 "0" [] []
+      1: SEMICOLON@807..808 ";" [] []
+  4: EOF@808..809 "" [Newline("\n")] []
+
+```

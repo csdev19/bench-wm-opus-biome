@@ -1,0 +1,26 @@
+---
+source: crates/biome_cli/tests/snap_test.rs
+expression: redactor(content)
+---
+## Command
+
+```shell
+biome lint --write --unsafe --stdin-file-path file.astro
+```
+
+# Input messages
+
+```block
+---
+debugger;
+---
+<div></div>
+```
+
+# Emitted Messages
+
+```block
+---
+---
+<div></div>
+```
